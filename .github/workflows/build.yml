@@ -93,6 +93,13 @@ jobs:
           path: dist
           merge-multiple: true
 
+      # The Windows artifact keeps its nsis/ and msi/ subfolders; flatten so every installer is attached
+      - name: Collect installers
+        run: |
+          find dist -mindepth 2 -type f -exec sh -c 'mv "$@" dist/' _ {} +
+          find dist -mindepth 1 -type d -empty -delete
+          ls -la dist
+
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*
