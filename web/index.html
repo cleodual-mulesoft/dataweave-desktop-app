@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>DataWeave Playground</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* ---------- Fluent 2 design tokens ---------- */
+  :root, [data-theme="light"] {
+    --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    --mono: "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --canvas: #F0F0F0; --bg1: #FFFFFF; --bg1-hover: #F5F5F5; --bg1-pressed: #E0E0E0; --bg2: #FAFAFA; --bg3: #F5F5F5; --bg-subtle-hover: #F5F5F5;
+    --stroke1: #D1D1D1; --stroke1-hover: #C7C7C7; --stroke2: #E0E0E0; --stroke-access: #616161;
+    --fg1: #242424; --fg2: #424242; --fg3: #616161; --fg4: #707070; --fg-disabled: #BDBDBD;
+    --brand: #0F6CBD; --brand-hover: #115EA3; --brand-pressed: #0C3B5E; --brand-fg: #0F6CBD; --brand-bg2: #EBF3FC; --brand-stroke2: #B4D6FA;
+    --danger-bg: #FDF3F4; --danger-stroke: #EEACB2; --danger-fg: #B10E1C; --danger: #C50F1F;
+    --success-bg: #F1FAF1; --success-stroke: #9FD89F; --success-fg: #0E700E;
+    --warn-bg: #FFF9F5; --warn-stroke: #FDCFB4; --warn-fg: #BC4B09;
+    --info-bg: #FAFAFA; --info-stroke: #E0E0E0;
+    --shadow4: 0 0 2px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.14);
+    --shadow8: 0 0 2px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.14);
+    --shadow64: 0 0 8px rgba(0,0,0,.12), 0 32px 64px rgba(0,0,0,.14);
+    --r-s: 2px; --r-m: 4px; --r-l: 8px; --r-c: 9999px;
+    --scroll: #C7C7C7;
+    --focus1: #FFFFFF; --focus2: #000000;
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --canvas: #141414; --bg1: #292929; --bg1-hover: #3D3D3D; --bg1-pressed: #1F1F1F; --bg2: #1F1F1F; --bg3: #141414; --bg-subtle-hover: #383838;
+    --stroke1: #666666; --stroke1-hover: #757575; --stroke2: #525252; --stroke-access: #ADADAD;
+    --fg1: #FFFFFF; --fg2: #D6D6D6; --fg3: #ADADAD; --fg4: #999999; --fg-disabled: #5C5C5C;
+    --brand: #115EA3; --brand-hover: #0F6CBD; --brand-pressed: #0C3B5E; --brand-fg: #479EF5; --brand-bg2: #082338; --brand-stroke2: #0E4775;
+    --danger-bg: #3B0509; --danger-stroke: #8E192E; --danger-fg: #DC626D; --danger: #D13438;
+    --success-bg: #052505; --success-stroke: #107C10; --success-fg: #54B054;
+    --warn-bg: #411200; --warn-stroke: #8A3707; --warn-fg: #F98845;
+    --info-bg: #1F1F1F; --info-stroke: #525252;
+    --shadow4: 0 0 2px rgba(0,0,0,.24), 0 2px 4px rgba(0,0,0,.28);
+    --shadow8: 0 0 2px rgba(0,0,0,.24), 0 4px 8px rgba(0,0,0,.28);
+    --shadow64: 0 0 8px rgba(0,0,0,.24), 0 32px 64px rgba(0,0,0,.28);
+    --scroll: #5C5C5C;
+    --focus1: #000000; --focus2: #FFFFFF;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--canvas); color: var(--fg1); font: 400 14px/20px var(--font); -webkit-font-smoothing: antialiased; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  code, kbd { font-family: var(--mono); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+  svg.i { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  svg.i.fill { fill: currentColor; stroke: none; }
+  :focus-visible { outline: 2px solid var(--focus2); outline-offset: 0; box-shadow: inset 0 0 0 1px var(--focus1); }
+  input[type=text]:focus-visible, input[type=number]:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+  .monaco-editor :focus-visible { outline: none; box-shadow: none; }
+
+  /* ---------- App bar ---------- */
+  header { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; background: var(--bg1); border-bottom: 1px solid var(--stroke2); }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: 12px; white-space: nowrap; }
+  .brand-mark { width: 28px; height: 28px; border-radius: var(--r-m); background: var(--brand); color: #fff; display: grid; place-items: center; font: 600 12px/1 var(--font); letter-spacing: .3px; }
+  .brand h1 { font-size: 14px; line-height: 20px; font-weight: 600; margin: 0; }
+  .brand small { display: block; font-size: 12px; line-height: 16px; color: var(--fg3); font-weight: 400; }
+  .divider-v { width: 1px; height: 24px; background: var(--stroke2); margin: 0 4px; }
+  .spacer { flex: 1; }
+
+  /* ---------- Buttons (Fluent Button) ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; min-width: 32px; padding: 0 12px; border-radius: var(--r-m); border: 1px solid var(--stroke1); background: var(--bg1); color: var(--fg1); font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .1s, border-color .1s; }
+  .btn:hover { background: var(--bg1-hover); border-color: var(--stroke1-hover); }
+  .btn:active { background: var(--bg1-pressed); }
+  .btn:disabled { color: var(--fg-disabled); background: var(--bg3); border-color: var(--stroke2); cursor: default; }
+  .btn.primary { background: var(--brand); border-color: transparent; color: #fff; }
+  .btn.primary:hover { background: var(--brand-hover); } .btn.primary:active { background: var(--brand-pressed); }
+  .btn.primary:disabled { background: var(--bg3); color: var(--fg-disabled); }
+  .btn.subtle { background: transparent; border-color: transparent; color: var(--fg2); font-weight: 400; }
+  .btn.subtle:hover { background: var(--bg-subtle-hover); color: var(--fg1); }
+  .btn.subtle:hover svg { color: var(--brand-fg); }
+  .btn.small { height: 24px; min-width: 24px; padding: 0 8px; font-size: 12px; line-height: 16px; gap: 4px; }
+  .btn svg.i { width: 20px; height: 20px; stroke-width: 1.25; } /* Fluent medium button: 20px icon */
+  .btn.small svg.i { width: 14px; height: 14px; stroke-width: 1.5; }
+  .btn.icon { padding: 0; width: 32px; } .btn.small.icon { width: 24px; }
+  .btn.danger { color: var(--danger-fg); }
+  .btn.danger:hover { background: var(--danger-bg); border-color: var(--danger-stroke); color: var(--danger-fg); }
+  .btn.danger.solid { background: var(--danger); color: #fff; border-color: transparent; } .btn.danger.solid:hover { filter: brightness(.92); }
+
+  /* Run button busy state (Fluent: spinner inside the button for a user-started task; stays brand-coloured, fixed width so nothing shifts) */
+  .btn.run { min-width: 104px; }
+  .btn.run .run-icon { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; }
+  .btn.run.busy, .btn.run.busy:hover, .btn.run.busy:active { background: var(--brand); cursor: progress; }
+  .btn.run.busy .run-icon svg { display: none; }
+  .btn.run.busy .run-icon::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .8s linear infinite; }
+
+  /* ---------- Switch ---------- */
+  label.switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; color: var(--fg1); padding: 0 6px; }
+  label.switch input { appearance: none; width: 40px; height: 20px; margin: 0; border-radius: var(--r-c); border: 1px solid var(--stroke-access); background: transparent; position: relative; cursor: pointer; transition: background .15s; }
+  label.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--fg2); transition: transform .15s; }
+  label.switch input:checked { background: var(--brand); border-color: transparent; }
+  label.switch input:checked::after { background: #fff; transform: translateX(20px); }
+
+  /* ---------- Status badge ---------- */
+  .status { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--r-c); background: var(--bg3); color: var(--fg2); font-size: 12px; line-height: 16px; max-width: 38vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--stroke2); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fg4); flex-shrink: 0; }
+  .status.ok { background: var(--success-bg); border-color: var(--success-stroke); color: var(--success-fg); } .status.ok::before { background: var(--success-fg); }
+  .status.err { background: var(--danger-bg); border-color: var(--danger-stroke); color: var(--danger-fg); } .status.err::before { background: var(--danger); }
+  .status.busy { background: var(--brand-bg2); border-color: var(--brand-stroke2); color: var(--brand-fg); }
+  .status.busy::before { background: none; border: 2px solid var(--brand-stroke2); border-top-color: var(--brand-fg); width: 10px; height: 10px; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- Layout: cards on canvas ---------- */
+  main { display: grid; grid-template-columns: var(--c1, 30%) 8px var(--c2, 1fr) 8px var(--c3, 33%); height: calc(100% - 48px); padding: 8px; }
+  .gutter { cursor: col-resize; position: relative; }
+  .gutter::after { content: ""; position: absolute; left: 3px; top: 50%; height: 32px; width: 2px; margin-top: -16px; border-radius: 2px; background: var(--stroke1); opacity: 0; transition: opacity .15s; }
+  .gutter:hover::after { opacity: 1; background: var(--brand-fg); }
+  section { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg1); border-radius: var(--r-l); box-shadow: var(--shadow4); overflow: hidden; }
+  .bar { min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--stroke2); flex-shrink: 0; }
+  .bar .title { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin-right: 6px; white-space: nowrap; }
+  .bar .title svg { color: var(--brand-fg); }
+  .meta { color: var(--fg3); font-size: 12px; line-height: 16px; white-space: nowrap; }
+
+  /* ---------- TabList ---------- */
+  .tabs { display: flex; gap: 2px; overflow-x: auto; flex: 1; align-self: stretch; scrollbar-width: none; }
+  .tab { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; cursor: pointer; white-space: nowrap; color: var(--fg2); border-radius: var(--r-m); }
+  .tab:hover { color: var(--fg1); background: var(--bg-subtle-hover); }
+  .tab::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: var(--r-c); background: transparent; }
+  .tab:hover::after { background: var(--stroke1); }
+  .tab.active { color: var(--fg1); font-weight: 600; }
+  .tab.active::after { background: var(--brand-fg); }
+  .tab .badge { font-size: 10px; line-height: 14px; font-weight: 600; padding: 0 6px; border-radius: var(--r-c); background: var(--brand-bg2); color: var(--brand-fg); }
+
+  /* ---------- Fields (Input / Dropdown) ---------- */
+  .inputmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--stroke2); background: var(--bg2); }
+  .inputmeta input[type=text], .inputmeta select, .settings input, .settings textarea, .settings select {
+    height: 32px; background: var(--bg1); border: 1px solid var(--stroke1); border-bottom-color: var(--stroke-access); border-radius: var(--r-m); padding: 0 10px; color: var(--fg1); outline: none; transition: border-color .1s, box-shadow .1s; }
+  .inputmeta input:hover, .inputmeta select:hover, .settings input:hover, .settings textarea:hover { border-color: var(--stroke1-hover); border-bottom-color: var(--fg2); }
+  .inputmeta input:focus, .inputmeta select:focus, .settings input:focus, .settings textarea:focus { border-bottom-color: var(--brand-fg); box-shadow: inset 0 -1px 0 var(--brand-fg); }
+  .inputmeta select, .settings select { appearance: none; padding-right: 30px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23707070' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; }
+  .inputmeta select { max-width: 220px; }
+  .inputmeta input.name { width: 120px; font-family: var(--mono); font-size: 13px; }
+  .inputmeta input.path { flex: 1; min-width: 180px; font-family: var(--mono); font-size: 13px; }
+  .inputmeta .btn { height: 32px; }
+  .settings input:disabled { background: var(--bg3); color: var(--fg3); border-color: var(--stroke2); }
+
+  /* ---------- Editors ---------- */
+  .editor { flex: 1; min-height: 0; position: relative; background: var(--bg1); }
+  .editor textarea { width: 100%; height: 100%; resize: none; border: 0; outline: 0; background: var(--bg1); color: var(--fg1); font: 13px/20px var(--mono); padding: 10px 12px; white-space: pre; }
+  .card { margin: 16px; padding: 16px; border-radius: var(--r-l); background: var(--bg2); border: 1px solid var(--stroke2); color: var(--fg2); display: flex; gap: 12px; }
+  .card::before { content: ""; flex-shrink: 0; width: 32px; height: 32px; border-radius: var(--r-m); background: var(--brand-bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%230F6CBD' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M4 1.5h5.5L13 5v9.5H4z'/%3E%3Cpath d='M9.5 1.5V5H13'/%3E%3C/svg%3E") center no-repeat; }
+  .card b { color: var(--fg1); font-weight: 600; }
+  .drop { outline: 2px dashed var(--brand-fg); outline-offset: -6px; }
+
+  /* ---------- MessageBar (log) ---------- */
+  .log { margin: 8px; max-height: 38%; overflow: auto; border-radius: var(--r-m); border: 1px solid; padding: 10px 12px 10px 36px; font: 12px/18px var(--mono); white-space: pre-wrap; word-break: break-word; display: none; flex-shrink: 0; position: relative; }
+  .log::before { position: absolute; left: 12px; top: 10px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font: 700 11px/1 var(--font); color: #fff; }
+  .log.err { display: block; background: var(--danger-bg); border-color: var(--danger-stroke); color: var(--fg1); }
+  .log.err::before { content: "!"; background: var(--danger); }
+  .log.info { display: block; background: var(--info-bg); border-color: var(--info-stroke); color: var(--fg2); }
+  .log.info::before { content: "i"; background: var(--fg3); font-family: Georgia, serif; font-style: italic; }
+
+  /* ---------- Dialog ---------- */
+  dialog { background: var(--bg1); color: var(--fg1); border: 1px solid transparent; border-radius: var(--r-l); width: min(600px, 92vw); padding: 0; box-shadow: var(--shadow64); }
+  dialog::backdrop { background: rgba(0,0,0,.4); }
+  .dlg-title { display: flex; align-items: center; padding: 24px 24px 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
+  .dlg-sub { padding: 0 24px; color: var(--fg3); font-size: 12px; }
+  .settings { padding: 16px 24px 8px; display: grid; grid-template-columns: 170px 1fr; gap: 12px 16px; align-items: center; }
+  .settings > label { font-weight: 600; color: var(--fg1); }
+  .settings textarea { height: auto; min-height: 76px; padding: 6px 10px; font: 13px/20px var(--mono); resize: vertical; }
+  .settings input[type=number] { width: 120px; }
+  .settings .hint { grid-column: 2; color: var(--fg3); font-size: 12px; line-height: 16px; margin-top: -8px; }
+  .settings .group { grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: var(--fg3); text-transform: uppercase; letter-spacing: .4px; padding-top: 8px; border-top: 1px solid var(--stroke2); margin-top: 4px; }
+  .dlgbar { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px 24px; }
+  kbd { display: inline-block; background: var(--bg3); border: 1px solid var(--stroke2); border-bottom-width: 2px; border-radius: var(--r-m); padding: 0 5px; font-size: 11px; line-height: 16px; color: var(--fg2); }
+  .tooltip-host { position: relative; }
+
+  /* ---------- Tooltip (Fluent Tooltip: 250 ms delay, 12px text, shadow, pointer) ---------- */
+  .fui-tip { position: fixed; z-index: 1000; max-width: 240px; padding: 4px 11px 6px; border-radius: var(--r-m); background: var(--bg1); color: var(--fg1); border: 1px solid var(--stroke2);
+    box-shadow: var(--shadow8); font: 400 12px/16px var(--font); pointer-events: none; opacity: 0; transition: opacity .1s; white-space: pre-line; }
+  .fui-tip.show { opacity: 1; }
+  .fui-tip::before { content: ""; position: absolute; left: var(--ax, 50%); width: 8px; height: 8px; margin-left: -4px; background: inherit; border: inherit; border-width: 0 1px 1px 0; }
+  .fui-tip.below::before { top: -5px; transform: rotate(-135deg); } .fui-tip.above::before { bottom: -5px; transform: rotate(45deg); }
+  .fui-tip kbd { margin-left: 4px; }
+
+  /* ---------- Native desktop shell (Tauri) ---------- */
+  .desktop, .desktop body { user-select: none; -webkit-user-select: none; cursor: default; }
+  .desktop input, .desktop textarea, .desktop .editor, .desktop .log { user-select: text; -webkit-user-select: text; }
+  .desktop.mac header { padding-left: 88px; }
+  .desktop .settings .row { display: flex; gap: 8px; } .desktop .settings .row input { flex: 1; min-width: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></symbol>
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 10.5v-8M4.5 6 8 2.5 11.5 6M3 13.5h10"/></symbol>
+  <symbol id="i-open" viewBox="0 0 16 16"><path d="M1.8 12.5V3.8c0-.6.5-1 1-1h3.1l1.4 1.5h5.4c.6 0 1 .4 1 1v1.1"/><path d="M1.8 12.5 3.6 7.3c.1-.4.5-.6.9-.6h9.2c.5 0 .9.5.7 1l-1.6 4.3c-.1.3-.4.5-.8.5Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><path d="M3 2.5h8l2.5 2.5v8.5H3z"/><path d="M5.5 2.5v3h4.5v-3M5 13.5v-4h6v4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5c0-.6-.4-1-1-1H3.5c-.6 0-1 .4-1 1V10c0 .6.4 1 1 1H5"/></symbol>
+  <symbol id="i-add" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-input" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 5.5h12M5 8.5h6M5 11h4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></symbol>
+  <symbol id="i-output" viewBox="0 0 16 16"><path d="M2.5 8h8M7.5 4.5 11 8l-3.5 3.5M13.5 3v10"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M13.5 10v3.5H10M2.5 2.5 7 7M13.5 13.5 9 9"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11Z" fill="currentColor"/></symbol>
+  <symbol id="i-dismiss" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-format" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h7M2.5 12h9"/></symbol>
+</svg>
+
+<header data-tauri-drag-region>
+  <div class="brand" data-tauri-drag-region>
+    <div class="brand-mark" data-tauri-drag-region>DW</div>
+    <div data-tauri-drag-region><h1 data-tauri-drag-region>DataWeave Playground</h1><small data-tauri-drag-region id="brandSub">Local CLI runtime</small></div>
+  </div>
+  <button class="btn primary run" id="runBtn" title="Run" data-shortcut="Enter"><span class="run-icon"><svg class="i fill"><use href="#i-play"/></svg></span><span class="run-label">Run</span></button>
+  <button class="btn danger" id="cancelBtn" style="display:none"><svg class="i fill"><use href="#i-stop"/></svg>Cancel</button>
+  <label class="switch" title="Re-run automatically after edits (only while inline inputs are under the auto-run limit)"><input type="checkbox" id="autoRun" role="switch"> Auto-run</label>
+  <div class="divider-v"></div>
+  <span class="status" id="status">Starting…</span>
+  <span class="spacer" data-tauri-drag-region></span>
+  <button class="btn subtle" id="importBtn" title="Import a workspace (.json)"><svg class="i"><use href="#i-up"/></svg>Import</button>
+  <button class="btn subtle" id="exportBtn" title="Export script + inputs as a .json workspace"><svg class="i"><use href="#i-down"/></svg>Export</button>
+  <div class="divider-v"></div>
+  <button class="btn subtle icon" id="themeBtn" title="Theme"><svg class="i"><use href="#i-theme"/></svg></button>
+  <button class="btn subtle icon" id="settingsBtn" title="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+</header>
+
+<main id="main">
+  <!-- INPUTS -->
+  <section id="inputsPane">
+    <div class="bar">
+      <span class="title"><svg class="i"><use href="#i-input"/></svg>Inputs</span>
+      <div class="tabs" id="inputTabs" role="tablist"></div>
+      <button class="btn subtle small icon" id="addInput" title="Add input"><svg class="i"><use href="#i-add"/></svg></button>
+    </div>
+    <div class="inputmeta" id="inputMeta"></div>
+    <div class="editor" id="inputEditor"></div>
+  </section>
+  <div class="gutter" data-g="1"></div>
+
+  <!-- SCRIPT -->
+  <section>
+    <div class="bar">
+      <span class="title"><svg class="i"><use href="#i-code"/></svg>Script</span>
+      <span class="spacer"></span>
+      <span class="meta" title="Inputs are referenced by name (payload, vars, attributes…). Params from Settings are available as params.x"><kbd class="mod-key">Ctrl</kbd> <kbd>Enter</kbd> to run</span>
+      <button class="btn subtle small" id="openScript" title="Open a .dwl file"><svg class="i"><use href="#i-open"/></svg>Open</button>
+      <button class="btn subtle small" id="saveScript" title="Download script.dwl"><svg class="i"><use href="#i-save"/></svg>Save</button>
+    </div>
+    <div class="editor" id="scriptEditor"></div>
+  </section>
+  <div class="gutter" data-g="2"></div>
+
+  <!-- OUTPUT -->
+  <section>
+    <div class="bar">
+      <span class="title"><svg class="i"><use href="#i-output"/></svg>Output</span>
+      <span class="meta" id="outMeta"></span>
+      <span class="spacer"></span>
+      <button class="btn subtle small" id="loadFull" style="display:none"><svg class="i"><use href="#i-expand"/></svg>Load full</button>
+      <button class="btn subtle small" id="copyOut"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+      <button class="btn subtle small" id="downloadOut"><svg class="i"><use href="#i-down"/></svg>Download</button>
+    </div>
+    <div class="editor" id="outputEditor"></div>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+
+<input type="file" id="filePicker" hidden>
+<input type="file" id="scriptPicker" accept=".dwl,.txt" hidden>
+<input type="file" id="importPicker" accept=".json" hidden>
+
+<dialog id="settingsDlg">
+  <div class="dlg-title">Settings<span class="spacer"></span><button class="btn subtle icon" id="setX" title="Close"><svg class="i"><use href="#i-dismiss"/></svg></button></div>
+  <div class="dlg-sub">Saved in this browser.</div>
+  <div class="settings">
+    <div class="group">Runtime</div>
+    <label for="setDw">DataWeave CLI</label><input type="text" id="setDw" placeholder="dw  (or /opt/homebrew/bin/dw)">
+    <div class="hint" id="dwInfo"></div>
+    <label for="setModPath">Module path</label><input type="text" id="setModPath" placeholder="Folder or jar(s) with custom .dwl modules (--path)">
+    <label for="setParams">Parameters</label><textarea id="setParams" placeholder="One per line: key=value  →  params.key"></textarea>
+    <label for="setTimeout">Timeout (seconds)</label><input type="number" id="setTimeout" min="1">
+    <div class="group">Large data</div>
+    <label for="setPreview">Output preview (MB)</label><input type="number" id="setPreview" min="0.1" step="0.5">
+    <div class="hint">Larger outputs are truncated in the viewer. Use Load full or Download for everything.</div>
+    <label for="setEditorLimit">Editor limit (MB)</label><input type="number" id="setEditorLimit" min="1">
+    <div class="hint">Files above this are streamed to the CLI without loading into the editor.</div>
+    <label for="setAutoLimit">Auto-run limit (MB)</label><input type="number" id="setAutoLimit" min="0.1" step="0.5">
+  </div>
+  <div class="dlgbar"><button class="btn" id="setCancel">Cancel</button><button class="btn primary" id="setSave">Save</button></div>
+</dialog>
+
+<script>
+// Desktop (Tauri) ships Monaco locally; the web version loads it from the CDN.
+window.DW_DESKTOP = !!(window.__TAURI__ && window.__TAURI__.core);
+window.MONACO_BASE = window.DW_DESKTOP ? 'vendor/vs' : 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs';
+document.write('<script src="' + window.MONACO_BASE + '/loader.js"><\/script>');
+</script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const MB = 1024 * 1024;
+const DESKTOP = window.DW_DESKTOP;
+
+// ---------- backend adapter: Rust (Tauri invoke) on desktop, HTTP on the web ----------
+const T = window.__TAURI__;
+const invoke = DESKTOP ? T.core.invoke : null;
+const dialog = DESKTOP ? T.dialog : null;
+const FILE_TYPES = { json: 'json', xml: 'xml', csv: 'csv', yaml: 'yaml', yml: 'yaml', txt: 'text', ndjson: 'ndjson', properties: 'properties', dwl: 'text' };
+const api = DESKTOP ? {
+  info: () => invoke('info'),
+  setDw: (dw) => invoke('set_dw', { dw }),
+  async upload(inp) { await invoke('write_input', { name: inp.name, kind: inp.type, content: inp.content || '' }); },
+  run: (req) => invoke('run_script', { req }),
+  cancel: () => invoke('cancel'),
+  fullOutput: () => invoke('read_output'),
+  async saveOutput(name) {
+    const dest = await dialog.save({ defaultPath: name, title: 'Save output' });
+    if (!dest) return false; await invoke('save_output', { dest }); return dest;
+  },
+  async saveText(name, text, ext) {
+    const dest = await dialog.save({ defaultPath: name, title: 'Save', filters: ext ? [{ name: ext.toUpperCase(), extensions: [ext] }] : [] });
+    if (!dest) return false; await invoke('write_text_file', { path: dest, content: text }); return dest;
+  },
+  async pickPath(title, exts) {
+    const p = await dialog.open({ multiple: false, directory: false, title, filters: exts ? [{ name: exts.join(', '), extensions: exts }] : [] });
+    return Array.isArray(p) ? p[0] : p;
+  },
+  readText: (path) => invoke('read_text_file', { path }),
+  size: (path) => invoke('file_size', { path }),
+  confirm: (msg) => dialog.ask(msg, { title: 'DataWeave Playground', kind: 'warning' }),
+} : {
+  info: () => fetch('/api/info').then((r) => r.json()),
+  setDw: (dw) => fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dw }) }).then((r) => r.json()),
+  async upload(inp) {
+    const body = inp.source === 'file' ? inp.blob : new Blob([inp.content || '']);
+    const r = await fetch(`/api/input/${encodeURIComponent(inp.name)}?type=${inp.type}`, { method: 'PUT', body });
+    if (!r.ok) throw new Error((await r.json()).error || 'Upload failed');
+  },
+  async run(req) {
+    const r = await fetch('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
+    const res = await r.json(); if (!r.ok) throw new Error(res.error); return res;
+  },
+  cancel: () => fetch('/api/cancel', { method: 'POST' }),
+  fullOutput: () => fetch('/api/output').then((r) => r.text()),
+  async saveOutput(name) { download(name, `/api/output?download=1&name=${encodeURIComponent(name)}`); return name; },
+  async saveText(name, text) { download(name, new Blob([text], { type: 'text/plain' })); return name; },
+  confirm: async (msg) => confirm(msg),
+};
+const errMsg = (e) => (e && e.message) || String(e);
+const IS_MAC = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+const MOD = IS_MAC ? '⌘' : 'Ctrl';
+document.querySelectorAll('.mod-key').forEach((k) => { k.textContent = MOD; });
+
+// ---------- Fluent Tooltip: replaces native title tooltips app-wide ----------
+(() => {
+  const tip = document.createElement('div'); tip.className = 'fui-tip'; tip.id = 'fui-tip'; tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  let target = null, showT = 0, hideT = 0;
+  const shortcutHtml = (k) => (k ? (IS_MAC ? `<kbd>${MOD}</kbd><kbd>${k}</kbd>` : `<kbd>Ctrl</kbd>+<kbd>${k}</kbd>`) : '');
+  // move title -> data-tip so the native tooltip never shows; keep an accessible name on icon-only controls
+  const adopt = (elx) => {
+    if (elx.hasAttribute('title')) {
+      elx.dataset.tip = elx.getAttribute('title'); elx.removeAttribute('title');
+      if (!elx.textContent.trim()) elx.setAttribute('aria-label', elx.dataset.tip);
+    }
+    return elx.dataset.tip;
+  };
+  const find = (n) => { const e = n && n.closest && n.closest('[title],[data-tip]'); return e && !e.closest('.monaco-editor') ? e : null; };
+  function place() {
+    if (!target || !target.isConnected) return hide(true);
+    const r = target.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, gap = 8;
+    const below = r.bottom + gap + h <= innerHeight - 4;
+    const left = Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - w / 2));
+    tip.style.left = left + 'px'; tip.style.top = (below ? r.bottom + gap : r.top - gap - h) + 'px';
+    tip.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+    tip.classList.toggle('below', below); tip.classList.toggle('above', !below);
+  }
+  function show(e) {
+    const text = adopt(e); if (!text) return;
+    clearTimeout(hideT); clearTimeout(showT);
+    const open = () => {
+      target = e; tip.textContent = text;
+      if (e.dataset.shortcut) tip.insertAdjacentHTML('beforeend', ' ' + shortcutHtml(e.dataset.shortcut));
+      e.setAttribute('aria-describedby', 'fui-tip'); tip.classList.add('show'); place();
+    };
+    if (tip.classList.contains('show')) open(); else showT = setTimeout(open, 250);
+  }
+  function hide(now) {
+    clearTimeout(showT); clearTimeout(hideT);
+    const close = () => { tip.classList.remove('show'); if (target) target.removeAttribute('aria-describedby'); target = null; };
+    if (now === true) close(); else hideT = setTimeout(close, 100);
+  }
+  document.addEventListener('pointerover', (ev) => { const e = find(ev.target); if (e) { if (e !== target) show(e); } else if (target) hide(); });
+  document.addEventListener('focusin', (ev) => { const e = find(ev.target); if (e && ev.target.matches(':focus-visible')) show(e); });
+  document.addEventListener('focusout', () => hide());
+  document.addEventListener('pointerdown', () => hide(true), true);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(true); }, true);
+  document.addEventListener('scroll', () => hide(true), true);
+  addEventListener('blur', () => hide(true));
+})();
+if (DESKTOP) {
+  document.documentElement.classList.add('desktop');
+  if (/Mac/i.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('mac');
+}
+const TYPES = { json: 'application/json', xml: 'application/xml', csv: 'application/csv', yaml: 'application/yaml', text: 'text/plain', ndjson: 'application/x-ndjson', properties: 'text/x-java-properties', urlencoded: 'application/x-www-form-urlencoded', multipart: 'multipart/form-data', binary: 'application/octet-stream' };
+const LANG = { json: 'json', xml: 'xml', csv: 'plaintext', yaml: 'yaml', text: 'plaintext', ndjson: 'plaintext', properties: 'ini', urlencoded: 'plaintext', multipart: 'plaintext', binary: 'plaintext' };
+const store = { get(k, d) { try { const v = localStorage.getItem('dwpg.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('dwpg.' + k, JSON.stringify(v)); } catch {} } };
+
+const settings = Object.assign({ theme: 'system', dw: '', modulePath: '', params: '', timeoutSec: 300, previewMB: 2, editorLimitMB: 25, autoLimitMB: 2, autoRun: false }, store.get('settings', {}));
+
+const DEFAULT_SCRIPT = `%dw 2.0
+output application/json
+---
+payload.items map (item, index) -> {
+  id: index + 1,
+  name: upper(item.name),
+  total: item.qty * item.price
+}`;
+const DEFAULT_PAYLOAD = `{
+  "items": [
+    { "name": "apple", "qty": 3, "price": 1.25 },
+    { "name": "pear",  "qty": 2, "price": 0.8 }
+  ]
+}`;
+
+// ---------- theme (Fluent light / dark) ----------
+const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => settings.theme === 'dark' || (settings.theme === 'system' && darkMq.matches);
+const monacoTheme = () => (isDark() ? 'fluent-dark' : 'fluent-light');
+function applyTheme() {
+  document.documentElement.dataset.theme = isDark() ? 'dark' : 'light';
+  if (window.monaco && monacoReady) M.editor.setTheme(monacoTheme());
+  const btn = $('themeBtn'); if (btn) btn.title = 'Theme: ' + settings.theme + ' (click to change)';
+}
+darkMq.addEventListener('change', applyTheme);
+applyTheme();
+
+// ---------- editor abstraction (Monaco with textarea fallback) ----------
+let monacoReady = false, M = null;
+const editors = {};
+function textareaEditor(el, readOnly) {
+  const ta = document.createElement('textarea'); ta.spellcheck = false; ta.readOnly = !!readOnly; el.appendChild(ta);
+  const listeners = [];
+  ta.addEventListener('input', () => listeners.forEach((f) => f()));
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertText', false, '  '); } });
+  return { getValue: () => ta.value, setValue: (v) => { ta.value = v; }, onChange: (f) => listeners.push(f), setLang() {}, focus: () => ta.focus() };
+}
+function monacoEditor(el, readOnly, lang) {
+  const ed = M.editor.create(el, { value: '', language: lang, theme: monacoTheme(), fontFamily: '"Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace', lineHeight: 20, padding: { top: 8 }, roundedSelection: true, renderLineHighlight: 'all', scrollbar: { verticalScrollbarSize: 10, horizontalScrollbarSize: 10 }, readOnly: !!readOnly, automaticLayout: true, minimap: { enabled: false }, fontSize: 13, scrollBeyondLastLine: false, tabSize: 2, renderWhitespace: 'none', wordWrap: 'off', largeFileOptimizations: true, autoClosingBrackets: 'always', autoClosingQuotes: 'always', autoClosingOvertype: 'always', autoSurround: 'languageDefined', matchBrackets: 'always', bracketPairColorization: { enabled: true }, guides: { bracketPairs: 'active', indentation: true }, autoIndent: 'full', quickSuggestions: { other: true, comments: false, strings: false }, suggestOnTriggerCharacters: true, acceptSuggestionOnEnter: 'smart', tabCompletion: 'on', snippetSuggestions: 'top', suggest: { showWords: false, preview: true }, wordBasedSuggestions: 'off' });
+  return { raw: ed, getValue: () => ed.getValue(), setValue: (v) => ed.setValue(v), onChange: (f) => ed.onDidChangeModelContent(f), setLang: (l) => M.editor.setModelLanguage(ed.getModel(), l), focus: () => ed.focus() };
+}
+
+function registerDataWeave() {
+  M.languages.register({ id: 'dataweave' });
+  M.languages.setMonarchTokensProvider('dataweave', {
+    keywords: ['output', 'input', 'import', 'from', 'as', 'var', 'fun', 'type', 'ns', 'if', 'else', 'unless', 'match', 'case', 'do', 'using', 'not', 'and', 'or', 'is', 'default', 'update', 'at', 'null', 'true', 'false', 'map', 'mapObject', 'filter', 'filterObject', 'reduce', 'groupBy', 'orderBy', 'distinctBy', 'pluck', 'flatMap', 'flatten', 'joinBy', 'splitBy', 'contains', 'sizeOf', 'to', 'matches', 'scan', 'replace', 'with', 'then', 'private', 'annotation'],
+    tokenizer: {
+      root: [
+        [/%dw\s+[\d.]+/, 'keyword'],
+        [/\/\/.*$/, 'comment'],
+        [/\/\*/, 'comment', '@comment'],
+        [/(output|input)(\s+)([\w\-+]+\/[\w\-+.]+|\w+)/, ['keyword', '', 'type']],
+        [/"/, 'string', '@dstring'], [/'/, 'string', '@sstring'], [/`/, 'string', '@bstring'],
+        [/\|[^|]*\|/, 'number'],
+        [/\b\d+(\.\d+)?\b/, 'number'],
+        [/\$+\w*/, 'variable'],
+        [/---/, 'keyword'],
+        [/[a-zA-Z_]\w*(?=\s*\()/, 'function'],
+        [/[a-zA-Z_]\w*/, { cases: { '@keywords': 'keyword', '@default': 'identifier' } }],
+        [/->|=>|\+\+|--|<~|~/, 'operator'],
+      ],
+      comment: [[/[^/*]+/, 'comment'], [/\*\//, 'comment', '@pop'], [/[/*]/, 'comment']],
+      dstring: [[/\$\(/, 'delimiter', '@interp'], [/[^\\"$]+/, 'string'], [/\\./, 'string.escape'], [/\$/, 'string'], [/"/, 'string', '@pop']],
+      sstring: [[/\$\(/, 'delimiter', '@interp'], [/[^\\'$]+/, 'string'], [/\\./, 'string.escape'], [/\$/, 'string'], [/'/, 'string', '@pop']],
+      bstring: [[/[^\\`]+/, 'string'], [/\\./, 'string.escape'], [/`/, 'string', '@pop']],
+      interp: [[/\)/, 'delimiter', '@pop'], { include: 'root' }],
+    },
+  });
+  M.editor.defineTheme('fluent-light', { base: 'vs', inherit: true,
+    rules: [{ token: 'keyword', foreground: '0F6CBD', fontStyle: 'bold' }, { token: 'string', foreground: 'A31515' }, { token: 'number', foreground: '0E700E' }, { token: 'comment', foreground: '707070', fontStyle: 'italic' }, { token: 'function', foreground: '8764B8' }, { token: 'type', foreground: '00666D' }, { token: 'variable', foreground: 'BC4B09' }, { token: 'operator', foreground: '424242' }],
+    colors: { 'editor.background': '#FFFFFF', 'editor.lineHighlightBackground': '#F5F5F5', 'editor.lineHighlightBorder': '#00000000', 'editorLineNumber.foreground': '#9E9E9E', 'editorLineNumber.activeForeground': '#242424', 'editor.selectionBackground': '#B4D6FA', 'editorCursor.foreground': '#0F6CBD', 'editorIndentGuide.background1': '#EBEBEB', 'editorWidget.background': '#FFFFFF', 'editorWidget.border': '#D1D1D1', 'focusBorder': '#0F6CBD' } });
+  M.editor.defineTheme('fluent-dark', { base: 'vs-dark', inherit: true,
+    rules: [{ token: 'keyword', foreground: '479EF5', fontStyle: 'bold' }, { token: 'string', foreground: 'F1BB8F' }, { token: 'number', foreground: '9FD89F' }, { token: 'comment', foreground: '8A8A8A', fontStyle: 'italic' }, { token: 'function', foreground: 'C6B1DE' }, { token: 'type', foreground: '58D3DB' }, { token: 'variable', foreground: 'F98845' }, { token: 'operator', foreground: 'D6D6D6' }],
+    colors: { 'editor.background': '#292929', 'editor.lineHighlightBackground': '#333333', 'editor.lineHighlightBorder': '#00000000', 'editorLineNumber.foreground': '#707070', 'editorLineNumber.activeForeground': '#FFFFFF', 'editor.selectionBackground': '#0E4775', 'editorCursor.foreground': '#479EF5', 'editorIndentGuide.background1': '#3D3D3D', 'editorWidget.background': '#292929', 'editorWidget.border': '#525252', 'focusBorder': '#479EF5' } });
+  M.languages.setLanguageConfiguration('dataweave', {
+    comments: { lineComment: '//', blockComment: ['/*', '*/'] },
+    brackets: [['{', '}'], ['[', ']'], ['(', ')']],
+    autoClosingPairs: [{ open: '{', close: '}' }, { open: '[', close: ']' }, { open: '(', close: ')' }, { open: '"', close: '"', notIn: ['string'] }, { open: "'", close: "'", notIn: ['string'] }, { open: '`', close: '`', notIn: ['string'] }, { open: '/*', close: ' */', notIn: ['string'] }],
+    surroundingPairs: [{ open: '{', close: '}' }, { open: '[', close: ']' }, { open: '(', close: ')' }, { open: '"', close: '"' }, { open: "'", close: "'" }, { open: '`', close: '`' }],
+    indentationRules: { increaseIndentPattern: /[{[(]\s*$|->\s*$|---\s*$/, decreaseIndentPattern: /^\s*[}\])]/ },
+    onEnterRules: [{ beforeText: /^\s*\/\*\*?(?!\/)([^*]|\*(?!\/))*$/, afterText: /^\s*\*\/$/, action: { indentAction: M.languages.IndentAction.IndentOutdent, appendText: ' * ' } }],
+    wordPattern: /(-?\d*\.\d\w*)|([^`~!@#%^&*()\-=+[{\]}\\|;:'",.<>/?\s]+)/g,
+  });
+  registerDataWeaveCompletions();
+}
+
+
+// ---------- DataWeave autocomplete ----------
+const DW_FUNCS = [
+  // [name, insert snippet, detail]
+  ['map', 'map (${1:item}, ${2:index}) -> ${0}', 'Array<T> map ((T, Number) -> R): Array<R>'],
+  ['mapObject', 'mapObject (${1:value}, ${2:key}, ${3:index}) -> { (${2:key}): ${0:$1} }', 'Object mapObject ((V, K, Number) -> Object): Object'],
+  ['filter', 'filter (${1:item}, ${2:index}) -> ${0}', 'Array<T> filter ((T, Number) -> Boolean): Array<T>'],
+  ['filterObject', 'filterObject (${1:value}, ${2:key}, ${3:index}) -> ${0}', 'Object filterObject (...) -> Boolean'],
+  ['reduce', 'reduce (${1:item}, ${2:acc} = ${3:0}) -> ${0}', 'Array<T> reduce ((T, A) -> A): A'],
+  ['groupBy', 'groupBy (${1:item}, ${2:index}) -> ${0:$1.id}', 'Array<T> groupBy ((T, Number) -> K): Object'],
+  ['orderBy', 'orderBy (${1:item}, ${2:index}) -> ${0:$1.id}', 'Array<T> orderBy ((T, Number) -> Any): Array<T>'],
+  ['distinctBy', 'distinctBy (${1:item}, ${2:index}) -> ${0:$1.id}', 'Array<T> distinctBy (...): Array<T>'],
+  ['pluck', 'pluck (${1:value}, ${2:key}, ${3:index}) -> ${0}', 'Object pluck ((V, K, Number) -> R): Array<R>'],
+  ['flatMap', 'flatMap (${1:item}, ${2:index}) -> ${0}', 'Array<T> flatMap (...): Array<R>'],
+  ['joinBy', 'joinBy "${1:,}"', 'Array<String> joinBy String: String'],
+  ['splitBy', 'splitBy "${1:,}"', 'String splitBy String: Array<String>'],
+  ['contains', 'contains ${0}', 'Array|String contains Any: Boolean'],
+  ['startsWith', 'startsWith "${0}"', 'String startsWith String: Boolean'],
+  ['endsWith', 'endsWith "${0}"', 'String endsWith String: Boolean'],
+  ['replace', 'replace "${1}" with "${2}"', 'String replace Regex|String with String'],
+  ['matches', 'matches /${1}/', 'String matches Regex: Boolean'],
+  ['scan', 'scan /${1}/', 'String scan Regex: Array<Array<String>>'],
+  ['match', 'match {\n\tcase ${1:value} -> ${2}\n\telse -> ${0}\n}', 'pattern matching'],
+  ['update', 'update {\n\tcase ${1:.field} -> ${0}\n}', 'Object update { case ... }'],
+  ['to', 'to ${0}', 'Number to Number: Range'],
+  ['default', 'default ${0}', 'fallback when null'],
+  ['as String', 'as String {format: "${1:yyyy-MM-dd}"}', 'coerce to String'],
+  ['as Number', 'as Number', 'coerce to Number'],
+  ['as Boolean', 'as Boolean', 'coerce to Boolean'],
+  ['as Date', 'as Date {format: "${1:yyyy-MM-dd}"}', 'coerce to Date'],
+  ['as DateTime', 'as DateTime', 'coerce to DateTime'],
+  ['is', 'is ${1|String,Number,Boolean,Object,Array,Null,Date,DateTime|}', 'type check'],
+  ['sizeOf', 'sizeOf(${0})', 'sizeOf(Array|Object|String): Number'],
+  ['isEmpty', 'isEmpty(${0})', 'isEmpty(Any): Boolean'],
+  ['isBlank', 'isBlank(${0})', 'isBlank(String): Boolean'],
+  ['upper', 'upper(${0})', 'upper(String): String'],
+  ['lower', 'lower(${0})', 'lower(String): String'],
+  ['trim', 'trim(${0})', 'trim(String): String'],
+  ['flatten', 'flatten(${0})', 'flatten(Array<Array<T>>): Array<T>'],
+  ['keysOf', 'keysOf(${0})', 'keysOf(Object): Array<Key>'],
+  ['valuesOf', 'valuesOf(${0})', 'valuesOf(Object): Array'],
+  ['entriesOf', 'entriesOf(${0})', 'dw::core::Objects'],
+  ['namesOf', 'namesOf(${0})', 'namesOf(Object): Array<String>'],
+  ['sum', 'sum(${0})', 'sum(Array<Number>): Number'],
+  ['avg', 'avg(${0})', 'avg(Array<Number>): Number'],
+  ['max', 'max(${0})', 'max(Array): T'],
+  ['min', 'min(${0})', 'min(Array): T'],
+  ['maxBy', 'maxBy (${1:item}) -> ${0}', 'Array<T> maxBy ((T) -> Comparable): T'],
+  ['minBy', 'minBy (${1:item}) -> ${0}', 'Array<T> minBy ((T) -> Comparable): T'],
+  ['abs', 'abs(${0})', 'abs(Number): Number'],
+  ['round', 'round(${0})', 'round(Number): Number'],
+  ['ceil', 'ceil(${0})', 'ceil(Number): Number'],
+  ['floor', 'floor(${0})', 'floor(Number): Number'],
+  ['now', 'now()', 'now(): DateTime'],
+  ['uuid', 'uuid()', 'uuid(): String'],
+  ['random', 'random()', 'random(): Number'],
+  ['randomInt', 'randomInt(${0:100})', 'randomInt(Number): Number'],
+  ['typeOf', 'typeOf(${0})', 'typeOf(Any): Type'],
+  ['log', 'log("${1:label}", ${0})', 'log(String, T): T'],
+  ['read', 'read(${1:value}, "${2:application/json}")', 'read(String|Binary, MimeType, Object?)'],
+  ['write', 'write(${1:value}, "${2:application/json}")', 'write(Any, MimeType, Object?)'],
+  ['readUrl', 'readUrl("${1:classpath://file.json}", "${2:application/json}")', 'readUrl(String, MimeType?)'],
+  ['indexOf', 'indexOf(${1:array}, ${0})', 'indexOf(Array|String, Any): Number'],
+  ['find', 'find(${1:array}, ${0})', 'find(Array|String, Any): Array<Number>'],
+  ['daysBetween', 'daysBetween(${1:from}, ${0:to})', 'daysBetween(Date, Date): Number'],
+  ['zip', 'zip(${1:left}, ${0:right})', 'zip(Array, Array): Array<Array>'],
+  ['unzip', 'unzip(${0})', 'unzip(Array<Array>): Array<Array>'],
+  ['splitAt', 'splitAt(${1:array}, ${0:n})', 'dw::core::Arrays'],
+  ['divideBy', 'divideBy ${0:2}', 'dw::core::Arrays / Objects'],
+  ['some', 'some (${1:item}) -> ${0}', 'dw::core::Arrays'],
+  ['every', 'every (${1:item}) -> ${0}', 'dw::core::Arrays'],
+  ['countBy', 'countBy (${1:item}) -> ${0}', 'dw::core::Arrays'],
+  ['sumBy', 'sumBy (${1:item}) -> ${0}', 'dw::core::Arrays'],
+  ['camelize', 'camelize(${0})', 'dw::core::Strings'],
+  ['capitalize', 'capitalize(${0})', 'dw::core::Strings'],
+  ['dasherize', 'dasherize(${0})', 'dw::core::Strings'],
+  ['underscore', 'underscore(${0})', 'dw::core::Strings'],
+  ['leftPad', 'leftPad(${1:text}, ${2:10}, "${3:0}")', 'dw::core::Strings'],
+  ['rightPad', 'rightPad(${1:text}, ${2:10}, "${3: }")', 'dw::core::Strings'],
+  ['substringBefore', 'substringBefore(${1:text}, "${0}")', 'dw::core::Strings'],
+  ['substringAfter', 'substringAfter(${1:text}, "${0}")', 'dw::core::Strings'],
+  ['isNumeric', 'isNumeric(${0})', 'dw::core::Strings'],
+  ['mergeWith', 'mergeWith ${0}', 'dw::core::Objects'],
+];
+const DW_SNIPPETS = [
+  ['%dw 2.0 (header)', '%dw 2.0\noutput ${1|application/json,application/xml,application/csv,application/yaml,text/plain,application/java,application/dw|}\n---\n${0:payload}', 'Script header'],
+  ['fun', 'fun ${1:name}(${2:arg}) = ${0}', 'Function declaration'],
+  ['var', 'var ${1:name} = ${0}', 'Variable declaration'],
+  ['if / else', 'if (${1:condition}) ${2} else ${0}', 'Conditional'],
+  ['do', 'do {\n\tvar ${1:x} = ${2}\n\t---\n\t${0}\n}', 'do scope'],
+  ['import Strings', 'import * from dw::core::Strings', 'Strings module'],
+  ['import Arrays', 'import * from dw::core::Arrays', 'Arrays module'],
+  ['import Objects', 'import * from dw::core::Objects', 'Objects module'],
+  ['import', 'import ${1:fn} from dw::core::${2|Strings,Arrays,Objects,Binaries,Dates,Numbers,Periods,URL|}', 'import from module'],
+  ['conditional field', '(${1:field}: ${2:value}) if (${0:condition})', 'Add field only when condition holds'],
+  ['dynamic key', '(${1:key}): ${0:value}', 'Key from an expression'],
+];
+const DW_MIMES = ['application/json', 'application/xml', 'application/csv', 'application/yaml', 'text/plain', 'application/java', 'application/dw', 'application/x-ndjson', 'application/x-www-form-urlencoded', 'multipart/form-data', 'application/octet-stream', 'text/x-java-properties', 'json', 'xml', 'csv', 'yaml', 'java', 'dw'];
+const DW_KEYWORDS = ['output', 'input', 'import', 'from', 'as', 'var', 'fun', 'type', 'ns', 'if', 'else', 'unless', 'match', 'case', 'do', 'using', 'not', 'and', 'or', 'is', 'null', 'true', 'false', 'payload', 'vars', 'attributes', 'params'];
+
+// Structure of the JSON / CSV inputs, used for field suggestions
+const shapeCache = new Map();
+function inputShape(inp) {
+  if (inp.source !== 'editor') return undefined;
+  const text = inp.content || '';
+  if (text.length > 20 * MB) return undefined;
+  const hit = shapeCache.get(inp.name);
+  if (hit && hit.text === text && hit.type === inp.type) return hit.value;
+  let value;
+  try {
+    if (inp.type === 'json') value = JSON.parse(text);
+    else if (inp.type === 'csv') { const head = text.split(/\r?\n/, 1)[0] || ''; value = [Object.fromEntries(head.split(',').map((h) => [h.trim().replace(/^"|"$/g, ''), '']))]; }
+  } catch { value = undefined; }
+  shapeCache.set(inp.name, { text, type: inp.type, value });
+  return value;
+}
+function sample(v) { return Array.isArray(v) ? v.find((x) => x && typeof x === 'object') ?? v[0] : v; }
+function allKeys(limit = 3000) {
+  const keys = new Map();
+  const walk = (v, depth) => {
+    if (keys.size >= limit || depth > 12 || v == null || typeof v !== 'object') return;
+    if (Array.isArray(v)) { v.slice(0, 50).forEach((x) => walk(x, depth + 1)); return; }
+    for (const [k, x] of Object.entries(v)) { if (!keys.has(k)) keys.set(k, x); walk(x, depth + 1); }
+  };
+  inputs.forEach((i) => walk(inputShape(i), 0));
+  return keys;
+}
+function describe(v) {
+  if (Array.isArray(v)) return `Array (${v.length})`;
+  if (v === null) return 'Null';
+  if (typeof v === 'object') return 'Object';
+  if (typeof v === 'string') return `String · "${v.length > 40 ? v.slice(0, 40) + '…' : v}"`;
+  return `${typeof v === 'number' ? 'Number' : 'Boolean'} · ${v}`;
+}
+function resolvePath(root, segs) {
+  let v = root;
+  for (const seg of segs) {
+    if (v == null) return undefined;
+    if (/^\[\d+\]$/.test(seg)) { v = Array.isArray(v) ? v[+seg.slice(1, -1)] : undefined; continue; }
+    if (seg === '*' || seg === '[*]') { v = sample(v); continue; }
+    v = sample(v); v = v && typeof v === 'object' ? v[seg] : undefined;
+  }
+  return v;
+}
+
+function registerDataWeaveCompletions() {
+  const K = M.languages.CompletionItemKind, R = M.languages.CompletionItemInsertTextRule.InsertAsSnippet;
+  M.languages.registerCompletionItemProvider('dataweave', {
+    triggerCharacters: ['.', ' ', '"'],
+    provideCompletionItems(model, pos) {
+      if (inputs[activeIdx] && inputs[activeIdx].source === 'editor' && editors.input) inputs[activeIdx].content = editors.input.getValue();
+      const line = model.getValueInRange({ startLineNumber: pos.lineNumber, startColumn: 1, endLineNumber: pos.lineNumber, endColumn: pos.column });
+      const word = model.getWordUntilPosition(pos);
+      const range = { startLineNumber: pos.lineNumber, endLineNumber: pos.lineNumber, startColumn: word.startColumn, endColumn: word.endColumn };
+      const suggestions = [];
+
+      // output / input mime types
+      if (/^\s*(output|input\s+\w+)\s+[\w/+.-]*$/.test(line)) {
+        DW_MIMES.forEach((m, i) => suggestions.push({ label: m, kind: K.EnumMember, insertText: m, range, sortText: String(i).padStart(3, '0') }));
+        return { suggestions };
+      }
+      // field access: <expr>.<partial>
+      const dot = line.match(/([A-Za-z_$][\w$]*(?:(?:\.[A-Za-z_$][\w$]*)|(?:\[\d+\])|(?:\.\*[A-Za-z_$][\w$]*))*)\.(\*?)([A-Za-z_$][\w$]*)?$/);
+      if (dot) {
+        const segs = dot[1].split(/\.|(?=\[)/).filter(Boolean).map((s) => s.replace(/^\*/, ''));
+        const rootName = segs.shift();
+        const root = rootName === 'params' ? null : inputs.find((i) => i.name === rootName);
+        let target;
+        if (root) target = sample(resolvePath(inputShape(root), segs));
+        if (target && typeof target === 'object' && !Array.isArray(target)) {
+          Object.keys(target).forEach((k, i) => suggestions.push({ label: k, kind: K.Field, detail: describe(target[k]), insertText: /^[A-Za-z_$][\w$]*$/.test(k) ? k : `"${k}"`, range, sortText: String(i).padStart(4, '0') }));
+        } else if (rootName === 'params') {
+          (settings.params || '').split('\n').map((l) => l.split('=')[0].trim()).filter(Boolean).forEach((k) => suggestions.push({ label: k, kind: K.Property, detail: 'param', insertText: k, range }));
+        } else {
+          // lambda variables (item., $., value.) etc: offer every key seen in the inputs
+          for (const [k, v] of allKeys()) suggestions.push({ label: k, kind: K.Field, detail: describe(v), insertText: /^[A-Za-z_$][\w$]*$/.test(k) ? k : `"${k}"`, range });
+        }
+        return { suggestions };
+      }
+      // general: snippets, functions, inputs, keywords, script-declared vars/functions
+      DW_SNIPPETS.forEach(([label, body, doc]) => suggestions.push({ label, kind: K.Snippet, insertText: body, insertTextRules: R, documentation: doc, range, sortText: '1' + label }));
+      DW_FUNCS.forEach(([label, body, doc]) => suggestions.push({ label, kind: K.Function, insertText: body, insertTextRules: R, detail: doc, range, sortText: '2' + label }));
+      inputs.forEach((i) => suggestions.push({ label: i.name, kind: K.Variable, detail: `input · ${TYPES[i.type] || i.type}`, insertText: i.name, range, sortText: '0' + i.name }));
+      const text = model.getValue();
+      for (const m of text.matchAll(/\b(var|fun)\s+([A-Za-z_]\w*)/g)) suggestions.push({ label: m[2], kind: m[1] === 'fun' ? K.Function : K.Variable, detail: `declared ${m[1]}`, insertText: m[1] === 'fun' ? `${m[2]}(\${0})` : m[2], insertTextRules: R, range, sortText: '0' + m[2] });
+      DW_KEYWORDS.forEach((k) => suggestions.push({ label: k, kind: K.Keyword, insertText: k, range, sortText: '3' + k }));
+      // de-duplicate by label
+      const seen = new Set();
+      return { suggestions: suggestions.filter((x) => !seen.has(x.label) && seen.add(x.label)) };
+    },
+  });
+}
+
+// ---------- state ----------
+let inputs = store.get('inputs', null) || [{ name: 'payload', type: 'json', source: 'editor', content: DEFAULT_PAYLOAD }];
+inputs.forEach((i) => { i.dirty = true; if (i.source === 'file') { i.source = 'editor'; i.content = i.content || ''; } });
+let activeIdx = Math.min(store.get('activeIdx', 0), inputs.length - 1);
+let running = false, autoTimer = null, lastResult = null, serverInfo = {};
+
+function persist() {
+  store.set('script', editors.script.getValue());
+  store.set('inputs', inputs.map((i) => ({ name: i.name, type: i.type, source: i.source === 'file' ? 'editor' : i.source, path: i.path || '', content: i.source === 'editor' && (i.content || '').length < 1 * MB ? i.content : '' })));
+  store.set('activeIdx', activeIdx);
+}
+
+// ---------- inputs UI ----------
+function renderTabs() {
+  const box = $('inputTabs'); box.innerHTML = '';
+  inputs.forEach((inp, idx) => {
+    const t = document.createElement('div'); t.className = 'tab' + (idx === activeIdx ? ' active' : ''); t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', idx === activeIdx); t.tabIndex = 0; t.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectInput(idx); } };
+    t.textContent = inp.name;
+    const b = document.createElement('span'); b.className = 'badge'; b.textContent = inp.source === 'path' ? 'path' : inp.source === 'file' ? fmtBytes(inp.blob.size) : inp.type; t.appendChild(b);
+    t.onclick = () => selectInput(idx);
+    box.appendChild(t);
+  });
+}
+function renderMeta() {
+  const inp = inputs[activeIdx]; const meta = $('inputMeta'); meta.innerHTML = '';
+  const name = el('input', { type: 'text', className: 'name', value: inp.name, title: 'Input name used in the script' });
+  name.onchange = () => { const v = name.value.trim(); if (!/^[A-Za-z_]\w*$/.test(v)) { name.value = inp.name; return flash('Invalid name', true); } if (inputs.some((x, j) => j !== activeIdx && x.name === v)) { name.value = inp.name; return flash('Duplicate name', true); } inp.name = v; inp.dirty = true; renderTabs(); persist(); scheduleAuto(); };
+  const type = el('select', { title: 'MIME type (passed to the CLI via the temp file extension)' });
+  Object.entries(TYPES).forEach(([k, v]) => type.appendChild(el('option', { value: k, textContent: v, selected: k === inp.type })));
+  type.onchange = () => { inp.type = type.value; inp.dirty = true; if (editors.input) editors.input.setLang(LANG[inp.type]); renderTabs(); persist(); scheduleAuto(); };
+  const src = el('select', { title: 'Where the input comes from' });
+  [['editor', 'Editor'], ['file', 'Browser file'], ['path', 'Local path']].forEach(([k, v]) => { if (k !== 'file' || inp.source === 'file') src.appendChild(el('option', { value: k, textContent: v, selected: k === inp.source })); });
+  src.onchange = () => { inp.source = src.value; if (inp.source === 'editor') { inp.content = inp.content || ''; } inp.dirty = true; selectInput(activeIdx); persist(); };
+  meta.append(name, type, src);
+  if (inp.source === 'path') {
+    const p = el('input', { type: 'text', className: 'path', value: inp.path || '', placeholder: (serverInfo.pathHint || '/Users/you/data/huge-file.json') + '  (read directly by dw, nothing copied)' });
+    p.onchange = () => { inp.path = p.value.trim(); const ext = (inp.path.split('.').pop() || '').toLowerCase(); const map = { json: 'json', xml: 'xml', csv: 'csv', yaml: 'yaml', yml: 'yaml', txt: 'text', ndjson: 'ndjson', properties: 'properties' }; if (map[ext]) { inp.type = map[ext]; } renderTabs(); renderMeta(); persist(); };
+    meta.append(p);
+    if (DESKTOP) {
+      const browse = el('button', { className: 'btn', innerHTML: '<svg class="i"><use href="#i-open"/></svg>Browse…', title: 'Choose a file on disk' });
+      browse.onclick = async () => { const f = await api.pickPath('Choose input file'); if (f) { p.value = f; p.onchange(); } };
+      meta.append(browse);
+    }
+  }
+  const open = el('button', { className: 'btn', innerHTML: '<svg class="i"><use href="#i-open"/></svg>Open file', title: 'Load a file into this input (or drag & drop it here)' });
+  open.onclick = async () => { if (!DESKTOP) return $('filePicker').click(); const f = await api.pickPath('Open input file'); if (f) loadPathInto(f); };
+  const fmt = el('button', { className: 'btn subtle', innerHTML: '<svg class="i"><use href="#i-format"/></svg>Format', title: 'Pretty-print JSON' });
+  fmt.onclick = () => { try { editors.input.setValue(JSON.stringify(JSON.parse(editors.input.getValue()), null, 2)); } catch (e) { flash('Not valid JSON: ' + e.message, true); } };
+  const del = el('button', { className: 'btn subtle icon danger', innerHTML: '<svg class="i"><use href="#i-dismiss"/></svg>', title: 'Remove this input' });
+  del.onclick = () => { if (inputs.length === 1) return flash('Keep at least one input (or leave it empty)', true); inputs.splice(activeIdx, 1); shownIdx = -1; activeIdx = Math.max(0, activeIdx - 1); selectInput(activeIdx); persist(); scheduleAuto(); };
+  if (inp.source !== 'path') meta.append(open);
+  if (inp.source === 'editor' && inp.type === 'json') meta.append(fmt);
+  meta.append(el('span', { className: 'spacer' }), del);
+}
+let shownIdx = -1; // input currently loaded in the editor
+function selectInput(idx) {
+  if (shownIdx >= 0 && inputs[shownIdx] && inputs[shownIdx].source === 'editor' && shownIdx === activeIdx) inputs[shownIdx].content = editors.input.getValue();
+  activeIdx = idx; shownIdx = idx; const inp = inputs[idx];
+  renderTabs(); renderMeta();
+  const host = $('inputEditor'); const card = host.querySelector('.card'); if (card) card.remove();
+  const edEl = host.firstElementChild;
+  if (inp.source === 'editor') {
+    if (edEl) edEl.style.display = '';
+    suppressChange = true; editors.input.setValue(inp.content || ''); editors.input.setLang(LANG[inp.type]); suppressChange = false;
+  } else {
+    if (edEl) edEl.style.display = 'none';
+    const c = el('div', { className: 'card' });
+    c.innerHTML = inp.source === 'path'
+      ? `<div><b>Local path input</b><br>The CLI reads the file straight from disk on every run — no copying, no size limit. MIME type is taken from the selector (or the file extension if it matches).</div>`
+      : `<div><b>${esc(inp.blob.name)}</b> · ${fmtBytes(inp.blob.size)}<br>Too large for the editor, so it is streamed to the CLI as-is. It's uploaded once, then re-used until you change it. Switch to <i>Local path</i> to skip the upload entirely.</div>`;
+    host.appendChild(c);
+  }
+  store.set('activeIdx', activeIdx);
+}
+let suppressChange = false;
+
+async function loadFileInto(file) {
+  const inp = inputs[activeIdx];
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (FILE_TYPES[ext]) inp.type = FILE_TYPES[ext];
+  if (file.size > settings.editorLimitMB * MB) { inp.source = 'file'; inp.blob = file; inp.content = ''; }
+  else { inp.source = 'editor'; inp.content = await file.text(); }
+  inp.dirty = true; selectInput(activeIdx); persist(); flash(`Loaded ${file.name} (${fmtBytes(file.size)})`);
+  scheduleAuto();
+}
+
+// Desktop: large files become a 'Local path' input (dw reads them straight from disk, nothing copied).
+async function loadPathInto(path) {
+  try {
+    const inp = inputs[activeIdx];
+    const name = path.split(/[\\/]/).pop();
+    const ext = (name.split('.').pop() || '').toLowerCase();
+    if (FILE_TYPES[ext]) inp.type = FILE_TYPES[ext];
+    const size = await api.size(path);
+    if (size > settings.editorLimitMB * MB) { inp.source = 'path'; inp.path = path; inp.content = ''; }
+    else { inp.source = 'editor'; inp.content = await api.readText(path); }
+    inp.dirty = true; selectInput(activeIdx); persist();
+    flash(`Loaded ${name} (${fmtBytes(size)})` + (inp.source === 'path' ? ' as a local path' : ''));
+    scheduleAuto();
+  } catch (e) { flash('Open failed: ' + errMsg(e), true); }
+}
+
+// ---------- run ----------
+function totalInlineSize() { return inputs.reduce((s, i) => s + (i.source === 'editor' ? (i.content || '').length : i.source === 'file' ? Infinity : 0), 0); }
+
+async function uploadInput(inp) {
+  await api.upload(inp);
+  inp.dirty = false; inp.uploaded = { name: inp.name, type: inp.type };
+}
+
+// Manual runs (button / ⌘+Enter) show a busy Run button and Cancel.
+// Auto-runs stay quiet: the toolbar doesn't change, and the status pill says "Running…" only if a run takes over 500 ms.
+let pendingRun = null; // a run requested while another was in progress; started when that one ends
+function setRunBusy(busy) {
+  const b = $('runBtn');
+  b.classList.toggle('busy', busy); b.setAttribute('aria-busy', busy ? 'true' : 'false');
+  b.querySelector('.run-label').textContent = busy ? 'Running…' : 'Run';
+}
+async function run(mode) {
+  const auto = mode === 'auto';
+  if (running) { if (!auto || pendingRun !== 'manual') pendingRun = auto ? 'auto' : 'manual'; return; }
+  if (inputs[activeIdx].source === 'editor') inputs[activeIdx].content = editors.input.getValue();
+  persist();
+  running = true;
+  if (!auto) { setRunBusy(true); $('cancelBtn').style.display = ''; }
+  const quietStatus = (t) => { if (!auto) setStatus(t); };
+  const slowTimer = auto ? setTimeout(() => setStatus('Running…'), 500) : null;
+  const t0 = performance.now();
+  try {
+    for (const inp of inputs) {
+      if (inp.source === 'path') continue;
+      const stale = !inp.uploaded || inp.uploaded.name !== inp.name || inp.uploaded.type !== inp.type;
+      if (inp.dirty || stale) { quietStatus(`Uploading ${inp.name}…`); await uploadInput(inp); }
+    }
+    quietStatus('Running…');
+    const params = {};
+    (settings.params || '').split('\n').map((l) => l.trim()).filter(Boolean).forEach((l) => { const i = l.indexOf('='); if (i > 0) params[l.slice(0, i).trim()] = l.slice(i + 1); });
+    const res = await api.run({
+      script: editors.script.getValue(),
+      inputs: inputs.map((i) => ({ name: i.name, type: i.type, source: i.source === 'path' ? 'path' : 'upload', path: i.path })),
+      params, modulePath: settings.modulePath, timeoutSec: settings.timeoutSec, previewBytes: Math.round(settings.previewMB * MB),
+    });
+    lastResult = res;
+    showResult(res, performance.now() - t0);
+  } catch (e) {
+    setStatus(errMsg(e), true); showLog(errMsg(e), true);
+  } finally {
+    clearTimeout(slowTimer);
+    running = false; setRunBusy(false); $('cancelBtn').style.display = 'none';
+    // edits made during a run would otherwise leave the output stale
+    if (pendingRun) { const next = pendingRun; pendingRun = null; run(next); }
+  }
+}
+
+function outLangFromScript() {
+  const m = editors.script.getValue().match(/^\s*output\s+([\w\-+]+\/[\w\-+.]+|\w+)/m);
+  if (!m) return 'json';
+  const t = m[1].toLowerCase();
+  if (t.includes('json') || t === 'dw' || t.includes('dw')) return t.includes('dw') && !t.includes('json') ? 'dataweave' : 'json';
+  if (t.includes('xml')) return 'xml'; if (t.includes('yaml')) return 'yaml'; return 'plaintext';
+}
+
+function showResult(res, totalMs) {
+  const timing = `dw ${res.ms} ms` + (totalMs - res.ms > 50 ? ` · total ${Math.round(totalMs)} ms` : '');
+  if (res.ok) {
+    const o = res.output || { text: '', size: 0, truncated: false };
+    editors.output.setLang(outLangFromScript());
+    editors.output.setValue(o.text);
+    $('outMeta').textContent = fmtBytes(o.size) + (o.truncated ? ` · showing first ${fmtBytes(o.text.length)}` : '');
+    $('loadFull').style.display = o.truncated ? '' : 'none';
+    setStatus(`Succeeded · ${timing}`, false, true);
+    showLog(res.log ? res.log : '', false);
+  } else {
+    setStatus(`Failed · ${timing}`, true);
+    showLog(res.error + (res.cmd ? `\n\n$ ${res.cmd}` : ''), true);
+  }
+}
+
+// strip ANSI colour codes and CLI/JVM noise that isn't part of the actual error
+function cleanLog(t) {
+  return (t || '').replace(/\x1b\[[0-9;]*m/g, '').replace(/\[(?:\d+;)*\d*m/g, '')
+    .split('\n').filter((l) => !/^WARNING: /.test(l) && !/Unable to detect Weave Home directory/.test(l)).join('\n')
+    .replace(/^\[ERROR\] ?/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+}
+function showLog(text, isErr) { const l = $('log'); text = cleanLog(text); l.textContent = text || ''; l.className = 'log' + (text ? (isErr ? ' err' : ' info') : ''); }
+function setStatus(t, err, ok) { const s = $('status'); s.textContent = t; s.title = t; s.className = 'status' + (err ? ' err' : ok ? ' ok' : /…$/.test(t) ? ' busy' : ''); }
+let flashTimer; function flash(t, err) { setStatus(t, err); clearTimeout(flashTimer); }
+
+function scheduleAuto() {
+  if (!$('autoRun').checked || suppressChange) return;
+  if (totalInlineSize() > settings.autoLimitMB * MB) return;
+  clearTimeout(autoTimer); autoTimer = setTimeout(() => run('auto'), 700);
+}
+
+// ---------- misc helpers ----------
+function el(tag, props) { const e = document.createElement(tag); Object.assign(e, props || {}); return e; }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function fmtBytes(n) { if (n == null) return ''; if (n < 1024) return n + ' B'; if (n < MB) return (n / 1024).toFixed(1) + ' KB'; if (n < 1024 * MB) return (n / MB).toFixed(1) + ' MB'; return (n / MB / 1024).toFixed(2) + ' GB'; }
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const ta = el('textarea', { value: t }); ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); if (!ok) throw new Error('clipboard unavailable'); }
+}
+function download(name, blobOrUrl) { const a = el('a', { download: name, href: typeof blobOrUrl === 'string' ? blobOrUrl : URL.createObjectURL(blobOrUrl) }); document.body.appendChild(a); a.click(); a.remove(); }
+function outExt() { return { json: 'json', xml: 'xml', yaml: 'yaml', dataweave: 'dwl' }[outLangFromScript()] || 'txt'; }
+
+// ---------- wiring ----------
+function wire() {
+  $('runBtn').onclick = () => run('manual');
+  $('cancelBtn').onclick = () => api.cancel();
+  $('autoRun').checked = !!settings.autoRun;
+  $('autoRun').onchange = () => { settings.autoRun = $('autoRun').checked; store.set('settings', settings); if (settings.autoRun) scheduleAuto(); };
+  $('addInput').onclick = () => {
+    if (inputs[activeIdx].source === 'editor') inputs[activeIdx].content = editors.input.getValue();
+    const used = new Set(inputs.map((i) => i.name)); const name = ['payload', 'vars', 'attributes'].find((n) => !used.has(n)) || (() => { let k = 1; while (used.has('input' + k)) k++; return 'input' + k; })();
+    inputs.push({ name, type: 'json', source: 'editor', content: name === 'attributes' ? '{\n  "headers": {},\n  "queryParams": {}\n}' : '{}', dirty: true });
+    selectInput(inputs.length - 1); persist();
+  };
+  $('filePicker').onchange = (e) => { const f = e.target.files[0]; if (f) loadFileInto(f); e.target.value = ''; };
+  const pane = $('inputsPane');
+  pane.addEventListener('dragover', (e) => { e.preventDefault(); pane.classList.add('drop'); });
+  pane.addEventListener('dragleave', () => pane.classList.remove('drop'));
+  pane.addEventListener('drop', (e) => { e.preventDefault(); pane.classList.remove('drop'); const f = e.dataTransfer.files[0]; if (f) loadFileInto(f); });
+  if (DESKTOP) {
+    // Native drag & drop gives real file paths: .dwl goes to the script, anything else to the active input.
+    T.webview.getCurrentWebview().onDragDropEvent(async (ev) => {
+      const t = ev.payload.type;
+      if (t === 'enter' || t === 'over') pane.classList.add('drop');
+      else pane.classList.remove('drop');
+      if (t !== 'drop' || !ev.payload.paths || !ev.payload.paths.length) return;
+      const f = ev.payload.paths[0];
+      if (/\.dwl$/i.test(f)) { try { editors.script.setValue(await api.readText(f)); persist(); flash('Opened ' + f.split(/[\\/]/).pop()); } catch (e) { flash(errMsg(e), true); } }
+      else loadPathInto(f);
+    });
+  }
+
+  $('openScript').onclick = async () => {
+    if (!DESKTOP) return $('scriptPicker').click();
+    const f = await api.pickPath('Open DataWeave script', ['dwl', 'txt']);
+    if (f) { try { editors.script.setValue(await api.readText(f)); persist(); flash('Opened ' + f.split(/[\\/]/).pop()); } catch (e) { flash(errMsg(e), true); } }
+  };
+  $('scriptPicker').onchange = async (e) => { const f = e.target.files[0]; if (f) { editors.script.setValue(await f.text()); persist(); } e.target.value = ''; };
+  $('saveScript').onclick = async () => { try { const d = await api.saveText('script.dwl', editors.script.getValue(), 'dwl'); if (d && DESKTOP) flash('Saved ' + d); } catch (e) { flash('Save failed: ' + errMsg(e), true); } };
+
+  $('copyOut').onclick = async () => {
+    try {
+      const txt = lastResult && lastResult.output && lastResult.output.truncated ? await api.fullOutput() : editors.output.getValue();
+      await copyText(txt); flash('Output copied');
+    } catch (e) { flash('Copy failed: ' + errMsg(e), true); }
+  };
+  $('downloadOut').onclick = async () => {
+    if (!lastResult || !lastResult.ok) return flash('Nothing to download', true);
+    try { const d = await api.saveOutput('output.' + outExt()); if (d && DESKTOP) flash('Saved ' + d); } catch (e) { flash('Save failed: ' + errMsg(e), true); }
+  };
+  $('loadFull').onclick = async () => {
+    const size = lastResult.output.size;
+    if (size > 100 * MB && !(await api.confirm(`Output is ${fmtBytes(size)}. Loading it into the viewer may freeze the window. Continue?`))) return;
+    setStatus('Loading full output…'); editors.output.setValue(await api.fullOutput());
+    $('outMeta').textContent = fmtBytes(size); $('loadFull').style.display = 'none'; setStatus('Full output loaded', false, true);
+  };
+
+  $('exportBtn').onclick = () => {
+    if (inputs[activeIdx].source === 'editor') inputs[activeIdx].content = editors.input.getValue();
+    const ws = { script: editors.script.getValue(), inputs: inputs.map((i) => ({ name: i.name, type: i.type, source: i.source === 'file' ? 'editor' : i.source, path: i.path || '', content: i.source === 'editor' ? i.content : '' })), params: settings.params };
+    api.saveText('dw-workspace.json', JSON.stringify(ws, null, 2), 'json').then((d) => { if (d && DESKTOP) flash('Exported ' + d); }, (e) => flash('Export failed: ' + errMsg(e), true));
+  };
+  $('importBtn').onclick = async () => {
+    if (!DESKTOP) return $('importPicker').click();
+    const f = await api.pickPath('Import workspace', ['json']); if (f) importWorkspace(() => api.readText(f));
+  };
+  $('importPicker').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return; importWorkspace(() => f.text());
+  };
+  async function importWorkspace(read) {
+    try { const ws = JSON.parse(await read()); editors.script.setValue(ws.script || ''); inputs = (ws.inputs || []).map((i) => ({ ...i, dirty: true })); shownIdx = -1; if (!inputs.length) inputs = [{ name: 'payload', type: 'json', source: 'editor', content: '', dirty: true }]; if (ws.params != null) { settings.params = ws.params; store.set('settings', settings); } activeIdx = 0; selectInput(0); persist(); flash('Workspace imported'); }
+    catch (err) { flash('Import failed: ' + errMsg(err), true); }
+  }
+
+  // settings
+  $('settingsBtn').onclick = async () => {
+    $('setDw').value = settings.dw; $('setModPath').value = settings.modulePath; $('setParams').value = settings.params;
+    $('setTimeout').value = settings.timeoutSec; $('setPreview').value = settings.previewMB; $('setEditorLimit').value = settings.editorLimitMB; $('setAutoLimit').value = settings.autoLimitMB;
+    $('settingsDlg').showModal();
+  };
+  $('setCancel').onclick = () => $('settingsDlg').close();
+  $('setX').onclick = () => $('settingsDlg').close();
+  $('themeBtn').onclick = () => { settings.theme = { system: 'light', light: 'dark', dark: 'system' }[settings.theme] || 'system'; store.set('settings', settings); applyTheme(); flash('Theme: ' + settings.theme); };
+  $('setSave').onclick = async () => {
+    Object.assign(settings, { dw: $('setDw').value.trim(), modulePath: $('setModPath').value.trim(), params: $('setParams').value, timeoutSec: +$('setTimeout').value || 300, previewMB: +$('setPreview').value || 2, editorLimitMB: +$('setEditorLimit').value || 25, autoLimitMB: +$('setAutoLimit').value || 2 });
+    store.set('settings', settings);
+    if (settings.dw && !serverInfo.lockDw) await applyDw(settings.dw);
+    $('settingsDlg').close();
+  };
+
+  document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); run(); } });
+
+  // resizable columns
+  document.querySelectorAll('.gutter').forEach((g) => {
+    g.addEventListener('mousedown', (e) => {
+      e.preventDefault(); const main = $('main'); const W = main.clientWidth;
+      const move = (ev) => { const x = ev.clientX - main.getBoundingClientRect().left; if (g.dataset.g === '1') main.style.setProperty('--c1', Math.max(150, Math.min(W - 400, x)) + 'px'); else main.style.setProperty('--c3', Math.max(150, Math.min(W - 400, W - x)) + 'px'); };
+      const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); };
+      document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
+    });
+  });
+}
+
+async function applyDw(dw) {
+  try { showInfo(await api.setDw(dw)); } catch (e) { setStatus(errMsg(e), true); }
+}
+function showInfo(info) {
+  serverInfo = Object.assign(serverInfo, info);
+  $('setDw').disabled = !!serverInfo.lockDw;
+  if (serverInfo.lockDw) $('setDw').title = 'Fixed by the server (Docker image)';
+  if (editors.input && inputs[activeIdx] && inputs[activeIdx].source === 'path') renderMeta();
+  $('dwInfo').textContent = info.ok ? `Using ${info.resolved || info.dw} — ${info.version}` : info.error;
+  if (info.ok) setStatus(`Ready · ${info.version}`, false, true); else { setStatus(info.error, true); showLog(info.error + '\n\nOpen ⚙ Settings and set the full path to dw (run `which dw` in Terminal).', true); }
+}
+
+// ---------- boot ----------
+function boot() {
+  if (DESKTOP) { $('brandSub').textContent = 'Native · local DataWeave CLI'; document.querySelector('.dlg-sub').textContent = 'Saved on this device.'; }
+  const mk = (id, ro, lang) => (monacoReady ? monacoEditor($(id), ro, lang) : textareaEditor($(id), ro));
+  editors.script = mk('scriptEditor', false, 'dataweave');
+  editors.input = mk('inputEditor', false, 'json');
+  editors.output = mk('outputEditor', true, 'json');
+  editors.script.setValue(store.get('script', DEFAULT_SCRIPT));
+  editors.script.onChange(() => { persist(); scheduleAuto(); });
+  editors.input.onChange(() => { if (suppressChange) return; const inp = inputs[activeIdx]; if (inp.source === 'editor') { inp.content = editors.input.getValue(); inp.dirty = true; } clearTimeout(boot.p); boot.p = setTimeout(persist, 500); scheduleAuto(); });
+  if (monacoReady) [editors.script, editors.input].forEach((ed) => ed.raw.addCommand(M.KeyMod.CtrlCmd | M.KeyCode.Enter, run));
+  wire(); selectInput(activeIdx);
+  api.info().then(showInfo).then(() => (settings.dw && !serverInfo.lockDw ? applyDw(settings.dw) : null)).then(() => { if (settings.autoRun) scheduleAuto(); }).catch((e) => setStatus((DESKTOP ? 'Backend error: ' : 'Server not reachable: ') + errMsg(e), true));
+}
+
+if (window.require) {
+  require.config({ paths: { vs: window.MONACO_BASE } });
+  const fallback = setTimeout(() => { if (!monacoReady && !editors.script) boot(); }, 6000);
+  require(['vs/editor/editor.main'], () => { clearTimeout(fallback); if (editors.script) return; M = window.monaco; monacoReady = true; registerDataWeave(); applyTheme(); boot(); }, () => { clearTimeout(fallback); if (!editors.script) boot(); });
+} else { boot(); }
+})();
+</script>
+</body>
+</html>

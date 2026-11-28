@@ -1,0 +1,26 @@
+[package]
+name = "dw-playground"
+version = "1.0.0"
+description = "DataWeave Playground — native desktop app running your local DataWeave CLI"
+edition = "2021"
+
+[lib]
+name = "dw_playground_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "time", "io-util", "sync", "fs", "macros", "rt"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

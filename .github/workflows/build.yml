@@ -1,0 +1,109 @@
+# Builds the DataWeave Playground desktop app (Tauri) for macOS and Windows.
+#
+#   • Every push / pull request: builds everything and keeps the installers as workflow artifacts
+#     (Actions → the run → "Artifacts" at the bottom).
+#   • Pushing a tag like v1.0.0: also creates a GitHub Release with all installers attached.
+#       git tag v1.0.0 && git push origin v1.0.0
+#
+# The apps are not code-signed. macOS / Windows show a warning the first time they're opened.
+
+name: Build apps
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  tauri:
+    name: Tauri · ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (Apple Silicon)
+            os: macos-latest # arm64 runner, so this builds for M-series Macs
+            rust_targets: ""
+            build_args: --bundles app,dmg
+            artifact: tauri-macos
+            files: |
+              src-tauri/target/release/bundle/dmg/*.dmg
+          - name: Windows (x64)
+            os: windows-latest
+            rust_targets: ""
+            build_args: --bundles nsis,msi
+            artifact: tauri-windows
+            files: |
+              src-tauri/target/release/bundle/nsis/*.exe
+              src-tauri/target/release/bundle/msi/*.msi
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: ${{ matrix.artifact }}
+
+      - name: Install npm packages
+        run: npm ci
+
+      - name: Build
+        run: npx tauri build ${{ matrix.build_args }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  # Release (tags only)
+  release:
+    name: GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [tauri]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+          body: |
+            ## Downloads
+            | | File |
+            |---|---|
+            | **macOS** (Apple Silicon, M1 and later) | `DataWeave Playground_*_aarch64.dmg` |
+            | **Windows** (x64) | `*-setup.exe` (installs without admin rights) or `*.msi` |
+
+            The app needs the [DataWeave CLI](https://github.com/mulesoft/data-weave-cli) (`dw`) installed.
+            The apps are unsigned: on macOS use **System Settings → Privacy & Security → Open Anyway**,
+            on Windows click **More info → Run anyway**.

@@ -1,0 +1,17 @@
+{
+  "name": "dw-playground-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "prepare-ui": "node scripts/prepare-ui.mjs",
+    "icon": "node scripts/make-icon.mjs && tauri icon icons-src/icon.png -o src-tauri/icons",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@resvg/resvg-js": "^2",
+    "monaco-editor": "0.52.2"
+  }
+}
