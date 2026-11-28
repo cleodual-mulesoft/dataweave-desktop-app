@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "DataWeave Playground",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "identifier": "dev.local.dwplayground",
   "build": {
     "frontendDist": "../ui",
@@ -45,7 +45,8 @@
       "icons/icon.ico"
     ],
     "macOS": {
-      "minimumSystemVersion": "11.0"
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-"
     },
     "windows": {
       "nsis": {
