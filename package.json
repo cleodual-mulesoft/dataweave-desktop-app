@@ -1,7 +1,7 @@
 {
-  "name": "dw-playground-desktop",
+  "name": "weavelab",
   "private": true,
-  "version": "1.0.4",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "prepare-ui": "node scripts/prepare-ui.mjs",

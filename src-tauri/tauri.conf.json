@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "DataWeave Playground",
-  "version": "1.0.4",
+  "productName": "WeaveLab",
+  "version": "1.1.0",
   "identifier": "dev.local.dwplayground",
   "build": {
     "frontendDist": "../ui",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "DataWeave Playground",
+        "title": "WeaveLab",
         "width": 1440,
         "height": 900,
         "minWidth": 960,
@@ -35,8 +35,8 @@
     "active": true,
     "targets": "all",
     "category": "DeveloperTool",
-    "shortDescription": "DataWeave Playground",
-    "longDescription": "Run DataWeave scripts locally through your installed DataWeave CLI, with no payload size limits.",
+    "shortDescription": "WeaveLab",
+    "longDescription": "Local desktop tools for DataWeave: run scripts through your installed DataWeave CLI with no payload limits, and encrypt or decrypt Mule secure properties. Not affiliated with MuleSoft or Salesforce.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

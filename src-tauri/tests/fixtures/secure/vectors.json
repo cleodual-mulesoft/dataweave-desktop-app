@@ -1,0 +1,1518 @@
+{
+ "fixed": [
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345",
+   "plain": "",
+   "cipher": "3x1hP42zbwt2h+ErbZ8c7Q=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345",
+   "plain": "db-password",
+   "cipher": "c8sJ623qIhOo7ZvxH1dadQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345",
+   "plain": "exactly16bytes!!",
+   "cipher": "kP4zIrFUzvisv1pZm6+zoJQQ7h6Lj1nnssv7sqSC9ws="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "rjvUWjVSeuWpwLxGI6S5w8FZz46VP4zvNuBrgsALDXEetiJ413HI6NxrpjWON2DMCLjXJAWAPJO0wNwCFbD7fQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "uH63w4IFb5nbOxWDrx9tkNJqXzPJHDvoyeA8UyCZFQbRYabttQi9V6VHIxqKoXff"
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345",
+   "plain": "",
+   "cipher": "FsYpXmKUljZIhsiMk67oLA=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345",
+   "plain": "db-password",
+   "cipher": "YrQUPhP39VE35LyZhrv9OQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345",
+   "plain": "exactly16bytes!!",
+   "cipher": "Y65YLQbo/xdu9KHo5s3ZHb+dhnLjWhfPTjJgM8jxSao="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Z/ZVIRzj41R44Lnw9tvYS3tSloF1KIpAQ9ZXsHqaf/mzn6Wlf0Du2XYFSoxu3Ri97cYDHnhuzfJbdDPQM18z4Q=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "fq5BNgr8/l4g7qDk+8aARI/eJywJGNMOhAqkmsJBgrKn0jG7MkEgq/GQm6OrJ3/y"
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345",
+   "plain": "",
+   "cipher": "BtvSUk7alKBHFy0gNquFgw=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345",
+   "plain": "db-password",
+   "cipher": "r48jxAP3JBxyVVdad80I7w=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345",
+   "plain": "exactly16bytes!!",
+   "cipher": "gyDUHefwbhCeVAe0nnyFggbb0lJO2pSgRxctIDarhYM="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "zMSc35rGD0SJ9wPPKSCYtjOfUnoOLVHO/tiD8bhsscYG2Z9lPSvpJ1N0Zz/vt6Nax+FvC5E31CBXCZFmxno3YA=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "N3vUzZpDKWCUtMLEtXGNCzd71M2aQylglLTCxLVxjQtsDAXoGDANFxih4FcvQZGN"
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345",
+   "plain": "",
+   "cipher": "FsYpXmKUljZIhsiMk67oLA=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345",
+   "plain": "db-password",
+   "cipher": "YrQUPhP39VE35LyZhrv9OQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345",
+   "plain": "exactly16bytes!!",
+   "cipher": "Y65YLQbo/xdu9KHo5s3ZHcmP0t0YG5r+B1OWeyzM1C4="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Z/ZVIRzj41R44Lnw9tvYS7Drqu17e+uNcjCqS0+lqVyoxdKrEvSWhO+7vKqNsHtoQepfNapM7prUiebBVUcAqQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "fq5BNgr8/l4g7qDk+8aARKHnurVwc/KWbzv+E0SkvEa/0dnzSbbT3cfS2sale88O"
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecret",
+   "plain": "",
+   "cipher": "/fBuYLcaNWc/9WFdJXz6cQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecret",
+   "plain": "db-password",
+   "cipher": "WP73v1QSlAmEofVMu6PkOQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecret",
+   "plain": "exactly16bytes!!",
+   "cipher": "Qr+D+9lpDeCaPTInyDWWxFPWBNg1jU4KYRWngU798pE="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecret",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "bbC7V8NX/csUt01I8RMH+MsDSEcTzBgrLQp1j8Nyo/9pN93l0vQPvrXWUyDI+1dTj+ak8kvSIJk4wIroojcKeQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecret",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "QV48k7YEGNpC6wZYwzcjdn25aejGZHmSd9b0rx86Qvqyzhz3YgFfhUoHcwyDoQj+"
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "",
+   "cipher": "Z1AvjiR3jylCp7+bjEPTrA=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "db-password",
+   "cipher": "EyIS7lUU7E49xcuOmVbGuQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "exactly16bytes!!",
+   "cipher": "Ejhe/UAL5ghk1db/+SDina4ulnspeXDQ6CR1CAUSLSk="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "FmBT8VoA+ktywc7n6Tbjy7De4M4vr87AW4ONMdrvwBh3C4saTO+gY91JXIl9mMRheJjMl7dJUez6TDxJuelbjw=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "DzhH5kwf50Eqz9fz5Cu7xG8/8GMWzX1i7HbjUd+XMiIy18i5/6/JI+Hypn2044lG"
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "",
+   "cipher": "KQWujSVAvUtiMhaFiyf8nQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "db-password",
+   "cipher": "BtOLVsiKaYunrg0MXef6dg=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "exactly16bytes!!",
+   "cipher": "jdgh/Io9XjzflCvA4bHIwikFro0lQL1LYjIWhYsn/J0="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Im5sMp8z7JUZNU2o7k+SD59WuZ6ADwXRrgCYedXOT37v4KaK6ku9J0TIca3CyH5pgXp+IVGEpqvtq4NgxLJICg=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "V8rfZO4Z+18PWXBU9YXY3lfK32TuGftfD1lwVPWF2N5CXU/FNWF/Uq3puxf53FEL"
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "",
+   "cipher": "Z1AvjiR3jylCp7+bjEPTrA=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "db-password",
+   "cipher": "EyIS7lUU7E49xcuOmVbGuQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "exactly16bytes!!",
+   "cipher": "Ejhe/UAL5ghk1db/+SDinZ0PVsXfnHkGGGiT6B9RH8k="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "FmBT8VoA+ktywc7n6Tbjy+RrLvW8/Ah1bQuv2Hw4YruM4SL9/v72tLL/CYxCUqmumLbZdzfdFZMoKn+OpL8w1Q=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "DzhH5kwf50Eqz9fz5Cu7xPVnPq239BFucAD7gHc5d6Gb9Smlpbyz7ZqWb+BqmR3I"
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "",
+   "cipher": "eGX1XNHSl+oHXgKv3nKQxw=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "db-password",
+   "cipher": "nrxChdvc43E0RaJyG8moEw=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "exactly16bytes!!",
+   "cipher": "PWfwFvA0ehixE5hvFWgk0WGfRSCHGeL8wtyBvOcVXpc="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "QqE5/efwnmH+TKguDLl80dkH0EcmlEDUiAWE4DySmkg+/r+wXAoXkcS5vgDpce4E5O7mRzFkAan/0Ys8bezfng=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "63iZvSwTPfuORptgsFKvwFP3mGVymaVD9/MvaLGlF6LqPm7lytmDRpFHyWyR4eyI"
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "",
+   "cipher": "FXg+PaZwylY8WrnBSJnjEA=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "db-password",
+   "cipher": "YQoDXdcTqTFDOM3UXYz2BQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "exactly16bytes!!",
+   "cipher": "YBBPTsIMo3caKNClPfrSIQ8fEn00H8wv3tL8XIIfSSs="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "ZEhCQtgHvzQMPMi9LezTdySdR7UA1qAAKtwB0OoavHQEIhDTq8zFZulVxxT1p/Egc+ow2VE9h0u/FkapLmLv9Q=="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "fRBWVc4Yoj5UMtGpIPGLeHuyB4zAj8RCJmlsF2j6riHD669t3ZVr1uPUb0HStyMG"
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "",
+   "cipher": "tymLP+e/P1rmVL7k0Fliww=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "db-password",
+   "cipher": "w15yq4nu3YWQVqjeilpD6w=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "exactly16bytes!!",
+   "cipher": "is7TWQoOhvq4K9T97tNTf7cpiz/nvz9a5lS+5NBZYsM="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "rCR2M6Wdfvm0CNZ9qGS6L5uY3B9NBweJumxyhWvocK2XppFihsnZqQTKKWU6vLmuzQG9y1DY+dPKRysiuI+GMQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "clhaxHo9dTDfByT8f2KjsnJYWsR6PXUw3wck/H9io7J1+CHpbEYrs1exNZ/Aj/Cs"
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "",
+   "cipher": "FXg+PaZwylY8WrnBSJnjEA=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "db-password",
+   "cipher": "YQoDXdcTqTFDOM3UXYz2BQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "exactly16bytes!!",
+   "cipher": "YBBPTsIMo3caKNClPfrSIU3QkiPfeRFm0ZslEZRAHaI="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "ZEhCQtgHvzQMPMi9LezTdzS06hO8GWAVpPgZIfcpYNBnBp3OElPo0Xyvex67sWhD4asgk3MOuXKay6YplZpaVQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "fRBWVc4Yoj5UMtGpIPGLeCW4+ku3EXkOufNNefwodcpwEpaWSRGtiFTGHXKTetwl"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "abcd",
+   "plain": "",
+   "cipher": "inyQhx6qesc="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "abcd",
+   "plain": "db-password",
+   "cipher": "Xa68SgUqS32z5R5IRBuQTg=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "abcd",
+   "plain": "exactly16bytes!!",
+   "cipher": "d8eiz2/9LNbkjrboVoW3D0G2kvcr3jiA"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "abcd",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "giIdcJhqctpPKe+FOx9VqljALcFAXwiWynA9iMyV6mPx5VXwtRsQ8P+0jG0eDr0cQBRRZm07hR//e/xmWx2w8w=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "abcd",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "ED8M6KxZFDkP8B//RbpPnua9PfcDfBSbzCvBjN647mg0tT3cV7KUU0FIN/dQWrgS"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "abcd",
+   "plain": "",
+   "cipher": "BmUG322Hx7s="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "abcd",
+   "plain": "db-password",
+   "cipher": "ag8jpwT8vMStW5BhQmJG1g=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "abcd",
+   "plain": "exactly16bytes!!",
+   "cipher": "axVvtBHjtoJwqbJPuLTvvtP8S/WTjK7Q"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "abcd",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "b01iuAvoqsGHpqCt8e3hS9ZNk51bP3Kr31/aTLbwhAmJNNp+JPk6L+mZhSwSTHE5TGMT9Eimi+8h0ZS5GFxR8Q=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "abcd",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "dhV2rx33t8tEwmibnHRWcu28C56SAvvIBjYMmsgvwSbxsh+HB9rq8ORvM1ETKpLD"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "abcd",
+   "plain": "",
+   "cipher": "YUi5fAcEH9U="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "abcd",
+   "plain": "db-password",
+   "cipher": "El1dzXip8Z47PHfq0/XQkQ=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "abcd",
+   "plain": "exactly16bytes!!",
+   "cipher": "x5kPr/fD3ROVicGVstNlUWFIuXwHBB/V"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "abcd",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "VVPaCsPK7RtAcWsz0g+JzfTo1WPWZNSprTLCytyGUrZkVV/4ucM7vYTqAntrMLmoATKjSbUulEPuxZILvDNlTA=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "abcd",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "Xit7jirxTmBeK3uOKvFOYF4re44q8U5gXit7jirxTmBeK3uOKvFOYGFIuXwHBB/V"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "abcd",
+   "plain": "",
+   "cipher": "BmUG322Hx7s="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "abcd",
+   "plain": "db-password",
+   "cipher": "ag8jpwT8vMSdex//TXkllw=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "abcd",
+   "plain": "exactly16bytes!!",
+   "cipher": "axVvtBHjtoLEawKOLQ8Bs7T//zU9yi8+"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "abcd",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "b01iuAvoqsHSfxqWPRkA5dWDnx1GskZV3skPyriXGeSrRaEDdlRtflpSrwei9nOTT811sCc0debFAyj4Jnqmhw=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "abcd",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "dhV2rx33t8uKcQOCMARY6sSPj0VNul9Ow8JbkrOWDP68UapbLRYoJ3I7yWuKPcf1"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "BlowfishKey-123456",
+   "plain": "",
+   "cipher": "gmoD643HPzE="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "BlowfishKey-123456",
+   "plain": "db-password",
+   "cipher": "iQ1qhgv/Jv7H0vFQURoPDw=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "BlowfishKey-123456",
+   "plain": "exactly16bytes!!",
+   "cipher": "LHGOw4zzfPq5DfXMhWv3WYNKoC5PHvsW"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "BlowfishKey-123456",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "cZ5NoMcxSrOG9ch1tP/x7r5eswUxSdiq7AChemLwwwn6UONnxruVfWL+/GE2oKsbkON9g3YQRvwo26xybIZ89A=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "BlowfishKey-123456",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "C2uycber3HvznjN7KkGhuHwuL4b6dCX3HUjZbsz1awcKtBVTaY0xggbp1z9mNMZt"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "BlowfishKey-123456",
+   "plain": "",
+   "cipher": "I5ri4eFC7Ig="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "BlowfishKey-123456",
+   "plain": "db-password",
+   "cipher": "T/DHmYg5l/cgWoAxqicAkg=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "BlowfishKey-123456",
+   "plain": "exactly16bytes!!",
+   "cipher": "TuqLip0mnbGRv2R5jxe1mwfEN1+K2AUy"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "BlowfishKey-123456",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "SrKGhoctgfKUKggotkdZpjzrhCWmtDXXR6ClDTdZv1kkDi4V/BGAS41HWRpoC9yPbOFT+uTts/A/7Z69dj58XQ=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "BlowfishKey-123456",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "U+qSkZEynPjKYhSCTzexhAmknCzxNd/ggZqNZRyOsFqxN8IWImH78b3WDD/R7SZE"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "BlowfishKey-123456",
+   "plain": "",
+   "cipher": "I0GlENw/bSY="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "BlowfishKey-123456",
+   "plain": "db-password",
+   "cipher": "RyygMOIBl8lnf+YGqaNNiw=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "BlowfishKey-123456",
+   "plain": "exactly16bytes!!",
+   "cipher": "ZdBTxgPleX80Uv+Vd49qUyNBpRDcP20m"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "BlowfishKey-123456",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Fo/aXIfYts81XG+Zs3Vjhly8A85GWOTDNr7CVIvyDBEmw8ZX7g0DYe8iTYVOe/gozd4MUSSNFuPfcOdzz84Y+Q=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "BlowfishKey-123456",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "LMxHFtfiIvYszEcW1+Ii9izMRxbX4iL2LMxHFtfiIvYszEcW1+Ii9iNBpRDcP20m"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "BlowfishKey-123456",
+   "plain": "",
+   "cipher": "I5ri4eFC7Ig="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "BlowfishKey-123456",
+   "plain": "db-password",
+   "cipher": "T/DHmYg5l/fjpsGNHgPgxA=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "BlowfishKey-123456",
+   "plain": "exactly16bytes!!",
+   "cipher": "TuqLip0mnbG6ttz8fnXE4GDmbQ+XRIti"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "BlowfishKey-123456",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "SrKGhoctgfKsosTkbmPFtgGaDSfsPOIJsn/BUtIb+6D5rMmfhFzipwyFLiDNO7Tay9LigCa9VZfezJ5G21i9wg=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "BlowfishKey-123456",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "U+qSkZEynPj0rN3wY36duRCWHX/nNPsSr3SVCtka7rruuMLH3x6n/iTsSEzl8AC8"
+  },
+  {
+   "alg": "DES",
+   "mode": "CBC",
+   "key": "DESkey12",
+   "plain": "",
+   "cipher": "pG8hdW+mHzo="
+  },
+  {
+   "alg": "DES",
+   "mode": "CBC",
+   "key": "DESkey12",
+   "plain": "db-password",
+   "cipher": "91rnhTsbaZECcMPS38At7w=="
+  },
+  {
+   "alg": "DES",
+   "mode": "CBC",
+   "key": "DESkey12",
+   "plain": "exactly16bytes!!",
+   "cipher": "h9tJqcrY51PVzw1F3ezIv9qWnUeFHmSG"
+  },
+  {
+   "alg": "DES",
+   "mode": "CBC",
+   "key": "DESkey12",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "W3JVnsqkpDFYvXJAbr/nFSt2ilOoQoufNVZdbOWYHLRJo8+/Il7AtAw47nwjqoYvlT3aY9ttSJERreuoiCprKA=="
+  },
+  {
+   "alg": "DES",
+   "mode": "CBC",
+   "key": "DESkey12",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "4yuZ92/Fv/xgY9AOHrXUFEgqbdVismvt2nrYWvAgsFSCguzXZk6aEbRkIuTktrPo"
+  },
+  {
+   "alg": "DES",
+   "mode": "CFB",
+   "key": "DESkey12",
+   "plain": "",
+   "cipher": "osnIOS7J0r8="
+  },
+  {
+   "alg": "DES",
+   "mode": "CFB",
+   "key": "DESkey12",
+   "plain": "db-password",
+   "cipher": "zqPtQUeyqcDdth9GNRWTFA=="
+  },
+  {
+   "alg": "DES",
+   "mode": "CFB",
+   "key": "DESkey12",
+   "plain": "exactly16bytes!!",
+   "cipher": "z7mhUlKto4Z1H0y6aCo50y8iQreaOTWU"
+  },
+  {
+   "alg": "DES",
+   "mode": "CFB",
+   "key": "DESkey12",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "y+GsXkimv8XK0NynNTpfioZlw/jIF+jXcQ4AiDpLT7X/Fb455mppNR0WH9CRS26wKA4ekhn2t1KZmW28B7CTDg=="
+  },
+  {
+   "alg": "DES",
+   "mode": "CFB",
+   "key": "DESkey12",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "0rm4SV65os93J4DnTfJr1s66rIn8b5FFERsb7IkS+xj3HS9v0Makol2UFhE0C/iZ"
+  },
+  {
+   "alg": "DES",
+   "mode": "ECB",
+   "key": "DESkey12",
+   "plain": "",
+   "cipher": "R9FHyUiPSjU="
+  },
+  {
+   "alg": "DES",
+   "mode": "ECB",
+   "key": "DESkey12",
+   "plain": "db-password",
+   "cipher": "VbaHeB15DiaPeXA3rKM5Wg=="
+  },
+  {
+   "alg": "DES",
+   "mode": "ECB",
+   "key": "DESkey12",
+   "plain": "exactly16bytes!!",
+   "cipher": "zqolYLGy7HczoI+UN6v6SEfRR8lIj0o1"
+  },
+  {
+   "alg": "DES",
+   "mode": "ECB",
+   "key": "DESkey12",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Mx9dAqDSy1cwxDhYAS0ECnjWGzTl0y5+mPz3TYwNjt4q8YmurrdAbYDPsTcf6H4Xk65xRsA8iJ0srT9PYyCy9Q=="
+  },
+  {
+   "alg": "DES",
+   "mode": "ECB",
+   "key": "DESkey12",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "L01uWWOhCS4vTW5ZY6EJLi9NblljoQkuL01uWWOhCS4vTW5ZY6EJLkfRR8lIj0o1"
+  },
+  {
+   "alg": "DES",
+   "mode": "OFB",
+   "key": "DESkey12",
+   "plain": "",
+   "cipher": "osnIOS7J0r8="
+  },
+  {
+   "alg": "DES",
+   "mode": "OFB",
+   "key": "DESkey12",
+   "plain": "db-password",
+   "cipher": "zqPtQUeyqcDzq16V3XfzyQ=="
+  },
+  {
+   "alg": "DES",
+   "mode": "OFB",
+   "key": "DESkey12",
+   "plain": "exactly16bytes!!",
+   "cipher": "z7mhUlKto4aqu0PkvQHX7ehCEzEkeR3c"
+  },
+  {
+   "alg": "DES",
+   "mode": "OFB",
+   "key": "DESkey12",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "y+GsXkimv8W8r1v8rRfWu4k+cxlfAXS39nPRv1o2DFkko0oTsTdYlXoZ6TJH4YlMI2Iq20YF/eCLK4eMS0DTzQ=="
+  },
+  {
+   "alg": "DES",
+   "mode": "OFB",
+   "key": "DESkey12",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "0rm4SV65os/koULooAqOtJgyY0FUCW2s63iF51E3GUMzt0FL6nUdzFJwj15vKj0q"
+  },
+  {
+   "alg": "DESede",
+   "mode": "CBC",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "",
+   "cipher": "CY9UYG1gUrc="
+  },
+  {
+   "alg": "DESede",
+   "mode": "CBC",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "db-password",
+   "cipher": "IrSvDC0hP/JbosecvuKJlg=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "CBC",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "exactly16bytes!!",
+   "cipher": "D0dym/U+sP0FY25XSU8npiwuUZtLUSTk"
+  },
+  {
+   "alg": "DESede",
+   "mode": "CBC",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "iKfNdF/bUORmcLvh8BE71LpWlAbYx88NrzBPyXcYSIXk4eL5KIhFDl2OwDBaN26XQbc3rIUDiZanpbg3Pqmngw=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "CBC",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "58sa5G1DdTdClSf+hE5ewAkCfZ5lZptyZbJu5iM5stSJCR7UChd9XGV/gQ2MHu1f"
+  },
+  {
+   "alg": "DESede",
+   "mode": "CFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "",
+   "cipher": "bHqu8htn7Lo="
+  },
+  {
+   "alg": "DESede",
+   "mode": "CFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "db-password",
+   "cipher": "ABCLinIcl8XX0QED2SX/aQ=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "CFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "exactly16bytes!!",
+   "cipher": "AQrHmWcDnYNvRnj1Lx0vmhG1KPkIaVpQ"
+  },
+  {
+   "alg": "DESede",
+   "mode": "CFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "BVLKlX0IgcBCIai2alHfSy3PhBcU9sWwuA0x8MshZcz0DoNiHXe6D10GWaM/70f4leBImBXbGQP0Y5vf99+/pA=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "CFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "HAregmsXnMqBhCtLNQST2xCgSJvPDANJcPySLjGsblLixX5YB+E/AE2uOmbHtWCN"
+  },
+  {
+   "alg": "DESede",
+   "mode": "ECB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "",
+   "cipher": "VcbtBNtZM9Y="
+  },
+  {
+   "alg": "DESede",
+   "mode": "ECB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "db-password",
+   "cipher": "4Q2aKzVvjzmrndIW8F9/oA=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "ECB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "exactly16bytes!!",
+   "cipher": "MURIUSSYEVRln+ElqCkk0lXG7QTbWTPW"
+  },
+  {
+   "alg": "DESede",
+   "mode": "ECB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "r2wbvXf86VBI9IOD0D7H8YkAuMOV9K1QlRx+er9kfffQ+WiG6Dg6VglsqyVXGgvcqJClM5aMc13c0CmL2hrEzg=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "ECB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "Yt6emfgBSxFi3p6Z+AFLEWLenpn4AUsRYt6emfgBSxFi3p6Z+AFLEVXG7QTbWTPW"
+  },
+  {
+   "alg": "DESede",
+   "mode": "OFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "",
+   "cipher": "bHqu8htn7Lo="
+  },
+  {
+   "alg": "DESede",
+   "mode": "OFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "db-password",
+   "cipher": "ABCLinIcl8Xj3t6PANG5eQ=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "OFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "exactly16bytes!!",
+   "cipher": "AQrHmWcDnYO6zsP+YKedXcdmpisgeDN3"
+  },
+  {
+   "alg": "DESede",
+   "mode": "OFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "BVLKlX0IgcCs2tvmcLGcC6YaxgNbAFocY6/GGSMiqIQKijSAH2XiiCkpF4gZbEQkz/FhobxlpcDG6hAipF5apQ=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "OFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "HAregmsXnMr01MLyfazEBLcW1ltQCEMHfqSSQSgjvZ4dnj/YRCen0QFAceQxp/BC"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "abcde",
+   "plain": "",
+   "cipher": "ZnRSVkT+EKI="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "abcde",
+   "plain": "db-password",
+   "cipher": "CaQtlR1dC4Ui6//eCQaV2w=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "abcde",
+   "plain": "exactly16bytes!!",
+   "cipher": "/AMkqbFqzaI/byG9cSGi7n6BdGtvHY5h"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "abcde",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "xg2UW80oNvOjLL+xQZxixatBF5CdRCIcsuMlldow5Hbs8DK64tAwoaIin051Uoi/wx2n4KO6QMJJyPmJ19dkKw=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "abcde",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "nGzQ2CoH24b+Yw55ejB+o3FC95e8PRBWk71BZEtB4CHglB/gID4nEXwLA0UU5ecW"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "abcde",
+   "plain": "",
+   "cipher": "vuXhlYfLj90="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "abcde",
+   "plain": "db-password",
+   "cipher": "0o/E7e6w9KLEgo8cuyd07Q=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "abcde",
+   "plain": "exactly16bytes!!",
+   "cipher": "05WI/vuv/uSnYe7jnzlb31xm7u5P2iWG"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "abcde",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "182F8uGk4qfG99b/OYuzCwmguI5DVtd4tsSSEPY2jFEJEq0WxbpaHagOiJ7X9utW5KD62AuJFURKpoE1ERk91Q=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "abcde",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "zpWR5fe7/63u/HybGC9EY4ctyfbEft/RjMxgknT4B757eRsfQECk0wNcdaeKXy57"
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "abcde",
+   "plain": "",
+   "cipher": "uo5xf+yJSow="
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "abcde",
+   "plain": "db-password",
+   "cipher": "YSMUt485XrNhmCxhq+jT7Q=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "abcde",
+   "plain": "exactly16bytes!!",
+   "cipher": "oYJFJ/VTf+ItVLcAMTvBJrqOcX/siUqM"
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "abcde",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "6O7+ojBBtOEpumVlbKxzpzxSHz5GTuQIw5O27PYc9OhiYicm1ZDOtviOgK+j2/BkpeYqEqeMmgb7UFFKpLWB4g=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "abcde",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "5AvU/FSI13nkC9T8VIjXeeQL1PxUiNd55AvU/FSI13nkC9T8VIjXebqOcX/siUqM"
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "abcde",
+   "plain": "",
+   "cipher": "vuXhlYfLj90="
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "abcde",
+   "plain": "db-password",
+   "cipher": "0o/E7e6w9KIL780WiP+9BA=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "abcde",
+   "plain": "exactly16bytes!!",
+   "cipher": "05WI/vuv/uRS/9Bn6ImZIEWtISTOGwvt"
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "abcde",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "182F8uGk4qdE68h/+J+YdiTRQQy1Y2KG4wFoDyBNJsUVwaYI78VxgPSVkFGeNpkmOZU7QILbBGrh7FrFjzGQ3Q=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "abcde",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "zpWR5fe7/60c5dFr9YLAeTXdUVS+a3ud/go8VytMM98C1a1QtIc02dz89j22/S1A"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "RC2-Key-0123456789",
+   "plain": "",
+   "cipher": "BzcIXUGF0aQ="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "RC2-Key-0123456789",
+   "plain": "db-password",
+   "cipher": "ozVZIg/nKu9Kzqvt9MM3LA=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "RC2-Key-0123456789",
+   "plain": "exactly16bytes!!",
+   "cipher": "SMHg3TV17XrWh3fT2JvfXpqh9wuh7O7e"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "RC2-Key-0123456789",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "1iEVsNCkrYjKHBUdxKmwZ9KK0i6X149oeVew+vi+upxAHb2cQJPr7FQAt8UwwJtCZ94K2kAQonkvyzJj+qMRgg=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "RC2-Key-0123456789",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "LutR3KQTQKk8/uhcbbAcVrMuPGQn5wbHu6n2LCFKeiP8rVOKvKcj4VvV8kMjRoqc"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "",
+   "cipher": "fpLLFxsAtM8="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "db-password",
+   "cipher": "Evjub3J7z7BaOHbGkNunZw=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "exactly16bytes!!",
+   "cipher": "E+KifGdkxfbb31JWJiChwo76tnzxuMS9"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "F7qvcH1v2bV2vZHD25mcyetuX7kXbswPn/LA6Ciw+nxdCqhHp7pw76yNfxmtTF9C7LeQdC9y1jMy2GuJQidyMQ=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "DuK7Z2twxL9kxvpvYI9Gx5Hr9nkqu3mtucB4/DnVSVOgQ0jnzGsSNnLxnzDV7b+g"
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "RC2-Key-0123456789",
+   "plain": "",
+   "cipher": "AXCeeTBdPUQ="
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "RC2-Key-0123456789",
+   "plain": "db-password",
+   "cipher": "qvdgEV1pxT+96MvLxdLZlQ=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "RC2-Key-0123456789",
+   "plain": "exactly16bytes!!",
+   "cipher": "IzkR5eqs4t8iIyLYJwRZIQFwnnkwXT1E"
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "RC2-Key-0123456789",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "jjbph27EeRdLsWkImlludNbxT/aSYFt3aVIpK2ocrta0AycFLb/nF/07icbc6yVjQ4j5LcV9az4zhA8xLXRVKA=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "RC2-Key-0123456789",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "8IVE28kH+IrwhUTbyQf4ivCFRNvJB/iK8IVE28kH+IrwhUTbyQf4igFwnnkwXT1E"
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "",
+   "cipher": "fpLLFxsAtM8="
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "db-password",
+   "cipher": "Evjub3J7z7AF+jo8tJmc4Q=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "exactly16bytes!!",
+   "cipher": "E+KifGdkxfZc6idN1O+4xbyAy3mxVlxV"
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "F7qvcH1v2bVK/j9VxPm5k938q1HKLjU+kahPq4z+OccrvtM7I8NLDC+Qk3TD9kVHBIoowXVT9e95p0WG73r6PQ=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cipher": "DuK7Z2twxL8S8CZByeThnMzwuwnBJiwljKMb84f/LN08qthjeIEOVQf59RjrPfEh"
+  }
+ ],
+ "random": [
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "yfetNBOdFhgMfMuTdSdW0S5FdNSS84zU6S49fjcFeAOYA8+K3IPJzXIQOZwKjc7hpCH+xGLis4ocT2RRDTG7zOZ4jRXWfkmaO5J+9NhtH3A="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "uyzRD86I/sLY1CO5LOtqRydlg/Qvlud5M/kx6HzuX+9y2mm3Arwq0noPQxrzxz1BNH3zPRC2tEIGl236nW0XawADYLjz81y/z/fVWVxDmbM="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "zMSc35rGD0SJ9wPPKSCYtjOfUnoOLVHO/tiD8bhsscYG2Z9lPSvpJ1N0Zz/vt6Nax+FvC5E31CBXCZFmxno3YA=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "CoBHi6y5+6pSGufx4f9KhHXEedcd8lsRaobfPFlx1zrh7LiTTiOwRQ+Wq4yOmRwbqGAjgEEh+3O4it+9GEgFpWEMlOe5hf+RzrOh/0jCEx8="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecret",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Zc4/2npymhwYCt/1Lc/ybbG/XZ3qTP6q2joVc/4mF0J7XnBRDxZyrPZPjQq7jKhTPA1+FykEuBgldHBwXCvZMwpn1e1l/2+EubAoMF+gKk4="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "P6wzHWcvW+8HQvi/B4p0bPgov0GhVXqrDJzBb4k6WiDBVabIDZTR1SCvkeUi2AyB0tHosj2iVm92StiZURu/IB6qyLMnQue+p0wA7P4/Vhw="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Im5sMp8z7JUZNU2o7k+SD59WuZ6ADwXRrgCYedXOT37v4KaK6ku9J0TIca3CyH5pgXp+IVGEpqvtq4NgxLJICg=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecret",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "CjmxilNXajRHl4uOuS3l4hDzlWctyfZK4hUIZs0kEc2HPv7d/qC0QwUucXFisqOSPJbmDYB2Mf67ki+mgd0fwng2QDzedER1QBUWmmo95FM="
+  },
+  {
+   "alg": "AES",
+   "mode": "CBC",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Jf1hKyE+syy7bsHriJJRa3mSvWxQ6q0dxep0YY8iT1loOMpQ0734bRk5J0FyOg4B8xjDuaYxJ4dXWYjY1fL36Ik5GYyYFlEnqK1KjLu8Nd8="
+  },
+  {
+   "alg": "AES",
+   "mode": "CFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "tqdWm3gBpuiNyWigmfvFDp6upoiNnq4Wa2Gs2dwnL5UL13LVv0J9lZHDq2LRnOY651QmTYzGsaCTsuLPPvMqwubifop+fIDOWuIB5WFIIYM="
+  },
+  {
+   "alg": "AES",
+   "mode": "ECB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "rCR2M6Wdfvm0CNZ9qGS6L5uY3B9NBweJumxyhWvocK2XppFihsnZqQTKKWU6vLmuzQG9y1DY+dPKRysiuI+GMQ=="
+  },
+  {
+   "alg": "AES",
+   "mode": "OFB",
+   "key": "MySecretKey12345MySecretKey12345",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "s2sk+PHnfNbmQjnw5Dm94UlCE150d7fCWJ73WpIkS++DC9KAyl4Jx6Wdsd3Jkn64AkVc39Jaxi0D+PG8lUPfTyUSDCgFF7KIbwOFw3zl8Hw="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "abcd",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "5tNjeBQ6d2YXbn0MlpgWbjABUUv3jqloyPOqvWzzktA16WpObwABaV5pWXF9jRlp8PDZ3NggszIVtwpyfayGU4Dn5eK6TYKZ"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "abcd",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "lYL88RnmfbauWI2AcH/cOHxFnUFZtVmMQIBD68zAruPTCl/wtgwFai3bs7PzlrUIkAQ1S6O2usbRCLJjz+QoHUj5+PF4LXDs"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "abcd",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "VVPaCsPK7RtAcWsz0g+JzfTo1WPWZNSprTLCytyGUrZkVV/4ucM7vYTqAntrMLmoATKjSbUulEPuxZILvDNlTA=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "abcd",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "CPkyC+9YCsBrB+3OkdBiLuSOy2UXBaRfKW+rjneQzUNr6ZNy8WWmFcQJZjpSMs5hP6c/jDzd/uZTYPR9LmO2OnN/FkE/a3lU"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CBC",
+   "key": "BlowfishKey-123456",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "iDxT/5XVPyRs961RhPv6ZGyrAuenZBQcR4Ttf2JyQ/I0Qwmc7aAQocMfHsmEFTa2hi1mzurJsdcbQAQgpHaksZGvbNbQATwD"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "CFB",
+   "key": "BlowfishKey-123456",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "VXtDofXSnTJo13kjhEEJKq7wTNuhWgGcK5tI3retUZrXKLGhQEtcSWW0DXeblOxaRusF60J+vgCKgmFL4gN8YdkWAqnKX6rR"
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "ECB",
+   "key": "BlowfishKey-123456",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Fo/aXIfYts81XG+Zs3Vjhly8A85GWOTDNr7CVIvyDBEmw8ZX7g0DYe8iTYVOe/gozd4MUSSNFuPfcOdzz84Y+Q=="
+  },
+  {
+   "alg": "Blowfish",
+   "mode": "OFB",
+   "key": "BlowfishKey-123456",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "AOOdvtTrLYsed32n7UoKvLQBlE4N244NGCjLfEDIWI8nqDTCECu+J65HXr7BmSqdWKwRpv1jcVFbIg/zM+S5XKsKRppjibwL"
+  },
+  {
+   "alg": "DES",
+   "mode": "CBC",
+   "key": "DESkey12",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "erOAi5pbAiudQra0KbDzwVtg1dOKE3cGh+r3NsXoA7sg0JP2OYNVvkj3oOlFFJr2WFscn8QLeW/yZgwBbcfWov3umWp66N0u"
+  },
+  {
+   "alg": "DES",
+   "mode": "CFB",
+   "key": "DESkey12",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "kjKR/+up8ePrlYvgX5GU35w81FNKZF4iWHQNkf7mR9POpWJNsUIEde2mzpXiQgRPNpCSs6CSWTScDG486H1/hnxuINMHV7fg"
+  },
+  {
+   "alg": "DES",
+   "mode": "ECB",
+   "key": "DESkey12",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "Mx9dAqDSy1cwxDhYAS0ECnjWGzTl0y5+mPz3TYwNjt4q8YmurrdAbYDPsTcf6H4Xk65xRsA8iJ0srT9PYyCy9Q=="
+  },
+  {
+   "alg": "DES",
+   "mode": "OFB",
+   "key": "DESkey12",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "TBZXK4kwSYX3WsSKTmm20L1onCu6iUWv0PH5wgEmtpni3UrhV85p3/NZFJpFCLCEP7VZxYsqebEqvau1Nu5WmErUnNpM2V1A"
+  },
+  {
+   "alg": "DESede",
+   "mode": "CBC",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "RAXyaQ49qpJjfgNrBWbVvN74thkVv+dfERmUPs3oFyi+UYvEgEK7E1rf70x1+6QpRejLQpWLWgfhr98Ao0J3BOXx/HiNtazF"
+  },
+  {
+   "alg": "DESede",
+   "mode": "CFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "8W/rT5NtQz+ppcnmJjrcLhuAB9sXBuWmzRWWEjxEBqzdA7wr8DelekvpfFFq1Txt027+/k8deNi65UknbKlcnksoQmcxZQNT"
+  },
+  {
+   "alg": "DESede",
+   "mode": "ECB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "r2wbvXf86VBI9IOD0D7H8YkAuMOV9K1QlRx+er9kfffQ+WiG6Dg6VglsqyVXGgvcqJClM5aMc13c0CmL2hrEzg=="
+  },
+  {
+   "alg": "DESede",
+   "mode": "OFB",
+   "key": "TripleDESKeyIs24Chars!!!",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "/gK6Zlb6dRqIuJsGtD6/uXwtwr6RDKrinLEh3lQ12MHwXu1axgQ4I8ee1jl0q3PZuwE4pCNXcPjh0Tp9NSx12aRbZqE2hTgk"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "abcde",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "dRawm/2USsT3m31U6gfbChCmsu4UuXE6j/rdSYImnliBrMunD8BK5XijUdASftJSHipBolt6tW3lezRbQOMFxsFXloN5gFqh"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "abcde",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "LGK6HIJFrgpoUjbZ5O4xjB+qbh3QEw+JIvJbturhVpGtomKe/+7t8qDo01WgPb8SNzAEyfhLIPUFIqM6Vw091FcM/sQVxA/5"
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "abcde",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "6O7+ojBBtOEpumVlbKxzpzxSHz5GTuQIw5O27PYc9OhiYicm1ZDOtviOgK+j2/BkpeYqEqeMmgb7UFFKpLWB4g=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "abcde",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "y/vaqwpvNU3zfiXqPX9AcaZAWI+4LO5fJ7P7vwnbDMwfBxfjR9RXVw7femu4v4GZ88k2HmwBNZuyIVpN06AF7iV/eOhutX1u"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CBC",
+   "key": "RC2-Key-0123456789",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "+XrZZkRytX5F31IFMBuVvtUZ3XDG5Kr6/ounYf172gNGJn3O36NXCUPFgkXU+P1uQiVHxVLlDnaiwX/JT0h35g6HrllP2n4L"
+  },
+  {
+   "alg": "RC2",
+   "mode": "CFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "3gTOCsBUeTCrmbEzLIU73o3RI7LfmUKZxCUclHjQrqvEqjroid8xtC3EtHcxtxvw2IcnkG3Mb+kKHsKp8TF5vugPs8oOcmxn"
+  },
+  {
+   "alg": "RC2",
+   "mode": "ECB",
+   "key": "RC2-Key-0123456789",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "jjbph27EeRdLsWkImlludNbxT/aSYFt3aVIpK2ocrta0AycFLb/nF/07icbc6yVjQ4j5LcV9az4zhA8xLXRVKA=="
+  },
+  {
+   "alg": "RC2",
+   "mode": "OFB",
+   "key": "RC2-Key-0123456789",
+   "plain": "a longer value with spaces, symbols #:=! and ünïcödé €",
+   "cipher": "guiA9BhJ6dDebT7fuejziDeflWaCvF8lXEulWhR++OTjS3dUcsZw7EbCLc87tsr5Zv7gbkmzDhEsvRXrxAtH+mOxIQd3z+PU"
+  }
+ ]
+}

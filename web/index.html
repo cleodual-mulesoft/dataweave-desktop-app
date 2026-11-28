@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<title>DataWeave Playground</title>
+<title>WeaveLab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   /* ---------- Fluent 2 design tokens ---------- */
@@ -162,14 +162,42 @@
   .dlg-title { display: flex; align-items: center; padding: 24px 24px 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
   .dlg-sub { padding: 0 24px; color: var(--fg3); font-size: 12px; }
   .settings { padding: 16px 24px 8px; display: grid; grid-template-columns: 170px 1fr; gap: 12px 16px; align-items: center; }
-  .settings > label { font-weight: 600; color: var(--fg1); }
+  .settings > label { font-weight: 400; color: var(--fg1); } /* Fluent Field label: regular weight */
   .settings textarea { height: auto; min-height: 76px; padding: 6px 10px; font: 13px/20px var(--mono); resize: vertical; }
   .settings input[type=number] { width: 120px; }
   .settings .hint { grid-column: 2; color: var(--fg3); font-size: 12px; line-height: 16px; margin-top: -8px; }
   .settings .group { grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: var(--fg3); text-transform: uppercase; letter-spacing: .4px; padding-top: 8px; border-top: 1px solid var(--stroke2); margin-top: 4px; }
   .dlgbar { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px 24px; }
+
+  /* ---------- Secure properties dialog ---------- */
+  dialog.secure-dlg { width: min(980px, 94vw); max-height: 92vh; }
+  .secure-dlg .dlg-title .dlg-icon { color: var(--brand-fg); margin-right: 10px; }
+  .secure-dlg .settings { grid-template-columns: 120px 1fr 120px 1fr; }
+  .secure-dlg .settings .hint { grid-column: 2 / -1; }
+  /* Fluent RadioGroup (horizontal) */
+  .radio-group { display: flex; gap: 4px 20px; align-items: center; height: 32px; }
+  .radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--fg1); padding: 6px 4px; }
+  .settings .radio input { appearance: none; margin: 0; padding: 0; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--stroke-access); background: var(--bg1); display: grid; place-items: center; cursor: pointer; box-shadow: none; }
+  .settings .radio:hover input { border-color: var(--fg2); }
+  .settings .radio input:checked, .settings .radio input:checked:hover, .settings .radio input:focus { border-color: var(--brand-fg); box-shadow: none; }
+  .radio input:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-fg); }
+  .radio input:focus-visible { outline: 2px solid var(--focus2); outline-offset: 2px; }
+
+  /* Fluent Input with a reveal button inside (password pattern) */
+  .input-wrap { position: relative; display: flex; grid-column: 2 / -1; }
+  .input-wrap input { flex: 1; min-width: 0; padding-right: 40px !important; }
+  .input-wrap .btn { position: absolute; right: 4px; top: 4px; }
+  .secure-io { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 8px 24px 0; }
+  .secure-io .io-label { display: flex; align-items: center; gap: 8px; font-weight: 400; margin-bottom: 6px; min-height: 20px; }
+  .secure-io textarea { width: 100%; height: 240px; resize: vertical; padding: 8px 10px; font: 13px/20px var(--mono); color: var(--fg1); background: var(--bg1);
+    border: 1px solid var(--stroke1); border-bottom-color: var(--stroke-access); border-radius: var(--r-m); outline: none; white-space: pre; }
+  .secure-io textarea:focus { border-bottom-color: var(--brand-fg); box-shadow: inset 0 -1px 0 var(--brand-fg); }
+  .secure-io textarea[readonly] { background: var(--bg2); }
+  .secure-dlg .log { margin: 12px 24px 0; max-height: 120px; }
+  .secure-dlg .hint.warn { color: var(--danger-fg); }
   kbd { display: inline-block; background: var(--bg3); border: 1px solid var(--stroke2); border-bottom-width: 2px; border-radius: var(--r-m); padding: 0 5px; font-size: 11px; line-height: 16px; color: var(--fg2); }
   .tooltip-host { position: relative; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
   /* ---------- Tooltip (Fluent Tooltip: 250 ms delay, 12px text, shadow, pointer) ---------- */
   .fui-tip { position: fixed; z-index: 1000; max-width: 240px; padding: 4px 11px 6px; border-radius: var(--r-m); background: var(--bg1); color: var(--fg1); border: 1px solid var(--stroke2);
@@ -190,11 +218,16 @@
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></symbol>
   <symbol id="i-stop" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 20 20"><path d="M10 1a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v6a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 15.5v-6c0-1.2.86-2.22 2-2.45V5a4 4 0 0 1 4-4M6.5 8C5.67 8 5 8.67 5 9.5v6c0 .83.67 1.5 1.5 1.5h7c.83 0 1.5-.67 1.5-1.5v-6c0-.83-.67-1.5-1.5-1.5zm3.5 3.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2M10 2a3 3 0 0 0-3 3v2h6V5a3 3 0 0 0-3-3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 20 20"><path d="M3.26 11.6A7 7 0 0 1 10 6c3.2 0 6.06 2.33 6.74 5.6a.5.5 0 0 0 .98-.2A8 8 0 0 0 10 5a8 8 0 0 0-7.72 6.4.5.5 0 0 0 .98.2M10 8a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7m-2.5 3.5a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 20 20"><path d="M2.85 2.15a.5.5 0 1 0-.7.7l3.5 3.5a8 8 0 0 0-3.37 5.05.5.5 0 1 0 .98.2 7 7 0 0 1 3.1-4.53l1.6 1.59a3.5 3.5 0 1 0 4.88 4.89l4.3 4.3a.5.5 0 0 0 .71-.7zm9.27 10.68a2.5 2.5 0 1 1-3.45-3.45zm-2-4.83 3.38 3.38A3.5 3.5 0 0 0 10.12 8M10 6q-.86 0-1.67.21l-.8-.8A8 8 0 0 1 10 5c3.7 0 6.94 2.67 7.72 6.4a.5.5 0 0 1-.98.2A7 7 0 0 0 10 6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 20 20"><path d="M12.15 3.15c.2-.2.5-.2.7 0l3 3c.2.2.2.5 0 .7l-3 3a.5.5 0 0 1-.7-.7L14.29 7H4.5a.5.5 0 0 1 0-1h9.8l-2.15-2.15a.5.5 0 0 1 0-.7m-4.3 7c.2.2.2.5 0 .7L5.71 13h9.79a.5.5 0 0 1 0 1H5.7l2.15 2.15a.5.5 0 0 1-.7.7l-3-3a.5.5 0 0 1 0-.7l3-3c.2-.2.5-.2.7 0"/></symbol>
   <symbol id="i-gear" viewBox="0 0 20 20"><path d="M1.91 7.38A8.5 8.5 0 0 1 3.7 4.3a.5.5 0 0 1 .54-.13l1.92.68a1 1 0 0 0 1.32-.76l.36-2a.5.5 0 0 1 .4-.4 9 9 0 0 1 3.55 0q.32.08.38.4l.37 2a1 1 0 0 0 1.32.76l1.92-.68a.5.5 0 0 1 .54.13 8.5 8.5 0 0 1 1.78 3.08q.08.31-.15.54l-1.56 1.32a1 1 0 0 0 0 1.52l1.56 1.32a.5.5 0 0 1 .15.54 8.5 8.5 0 0 1-1.78 3.08.5.5 0 0 1-.54.13l-1.92-.68a1 1 0 0 0-1.32.76l-.37 2a.5.5 0 0 1-.38.4 8.5 8.5 0 0 1-3.56 0 .5.5 0 0 1-.39-.4l-.36-2a1 1 0 0 0-1.32-.76l-1.92.68a.5.5 0 0 1-.54-.13 8.5 8.5 0 0 1-1.78-3.08.5.5 0 0 1 .15-.54l1.56-1.32a1 1 0 0 0 0-1.52L2.06 7.92a.5.5 0 0 1-.15-.54m1.06 0 1.3 1.1a2 2 0 0 1 0 3.04l-1.3 1.1q.45 1.19 1.25 2.16l1.6-.58a2 2 0 0 1 2.63 1.53l.3 1.67a8 8 0 0 0 2.5 0l.3-1.67a2 2 0 0 1 2.64-1.53l1.6.58a8 8 0 0 0 1.24-2.16l-1.3-1.1a2 2 0 0 1 0-3.04l1.3-1.1a8 8 0 0 0-1.25-2.16l-1.6.58a2 2 0 0 1-2.63-1.53l-.3-1.67a8 8 0 0 0-2.5 0l-.3 1.67A2 2 0 0 1 5.81 5.8l-1.6-.58a8 8 0 0 0-1.24 2.16M7.5 10a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0m1 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0"/></symbol>
   <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></symbol>
   <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 10.5v-8M4.5 6 8 2.5 11.5 6M3 13.5h10"/></symbol>
   <symbol id="i-open" viewBox="0 0 16 16"><path d="M1.8 12.5V3.8c0-.6.5-1 1-1h3.1l1.4 1.5h5.4c.6 0 1 .4 1 1v1.1"/><path d="M1.8 12.5 3.6 7.3c.1-.4.5-.6.9-.6h9.2c.5 0 .9.5.7 1l-1.6 4.3c-.1.3-.4.5-.8.5Z"/></symbol>
   <symbol id="i-save" viewBox="0 0 16 16"><path d="M3 2.5h8l2.5 2.5v8.5H3z"/><path d="M5.5 2.5v3h4.5v-3M5 13.5v-4h6v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M3.37 10.17a.5.5 0 0 0-.74.66l4 4.5c.19.22.52.23.72.02l10.5-10.5a.5.5 0 0 0-.7-.7L7.02 14.27z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5c0-.6-.4-1-1-1H3.5c-.6 0-1 .4-1 1V10c0 .6.4 1 1 1H5"/></symbol>
   <symbol id="i-add" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
   <symbol id="i-input" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 5.5h12M5 8.5h6M5 11h4"/></symbol>
@@ -208,8 +241,8 @@
 
 <header data-tauri-drag-region>
   <div class="brand" data-tauri-drag-region>
-    <div class="brand-mark" data-tauri-drag-region>DW</div>
-    <div data-tauri-drag-region><h1 data-tauri-drag-region>DataWeave Playground</h1><small data-tauri-drag-region id="brandSub">Local CLI runtime</small></div>
+    <div class="brand-mark" data-tauri-drag-region>WL</div>
+    <div data-tauri-drag-region><h1 data-tauri-drag-region>WeaveLab</h1><small data-tauri-drag-region id="brandSub">Local CLI runtime</small></div>
   </div>
   <button class="btn primary run" id="runBtn" title="Run" data-shortcut="Enter"><span class="run-icon"><svg class="i fill"><use href="#i-play"/></svg></span><span class="run-label">Run</span></button>
   <button class="btn danger" id="cancelBtn" style="display:none"><svg class="i fill"><use href="#i-stop"/></svg>Cancel</button>
@@ -217,6 +250,8 @@
   <div class="divider-v"></div>
   <span class="status" id="status">Starting…</span>
   <span class="spacer" data-tauri-drag-region></span>
+  <button class="btn subtle" id="secureBtn" title="Encrypt and decrypt Mule secure properties" hidden><svg class="i fill"><use href="#i-lock"/></svg>Secure properties</button>
+  <div class="divider-v" id="secureDivider" hidden></div>
   <button class="btn subtle" id="importBtn" title="Import a workspace (.json)"><svg class="i"><use href="#i-up"/></svg>Import</button>
   <button class="btn subtle" id="exportBtn" title="Export script + inputs as a .json workspace"><svg class="i"><use href="#i-down"/></svg>Export</button>
   <div class="divider-v"></div>
@@ -265,6 +300,7 @@
   </section>
 </main>
 
+<div class="sr-only live" aria-live="polite" id="live"></div>
 <input type="file" id="filePicker" hidden>
 <input type="file" id="scriptPicker" accept=".dwl,.txt" hidden>
 <input type="file" id="importPicker" accept=".json" hidden>
@@ -287,6 +323,42 @@
     <label for="setAutoLimit">Auto-run limit (MB)</label><input type="number" id="setAutoLimit" min="0.1" step="0.5">
   </div>
   <div class="dlgbar"><button class="btn" id="setCancel">Cancel</button><button class="btn primary" id="setSave">Save</button></div>
+</dialog>
+
+<dialog id="secureDlg" class="secure-dlg" aria-labelledby="secTitle">
+  <div class="dlg-title"><svg class="i fill dlg-icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="secTitle">Secure properties</span><span class="spacer"></span><button class="btn subtle icon" id="secX" title="Close"><svg class="i"><use href="#i-dismiss"/></svg></button></div>
+  <div class="dlg-sub">Encrypt and decrypt Mule secure configuration properties. Compatible with MuleSoft's Secure Properties Tool, and runs entirely on this device. No Java needed.</div>
+  <div class="settings">
+    <label>Operation</label>
+    <div class="radio-group" role="radiogroup" aria-label="Operation">
+      <label class="radio"><input type="radio" name="secOp" value="encrypt" checked> Encrypt</label>
+      <label class="radio"><input type="radio" name="secOp" value="decrypt"> Decrypt</label>
+    </div>
+    <label for="secFormat">Input</label>
+    <select id="secFormat"><option value="value">Single value</option><option value="yaml">YAML text</option><option value="properties">.properties text</option><option value="text">Whole text (file-level)</option></select>
+    <label for="secAlg">Algorithm</label>
+    <select id="secAlg"><option value="AES">AES</option><option value="Blowfish">Blowfish</option><option value="DES">DES</option><option value="DESede">Triple DES (DESede)</option><option value="RC2">RC2</option></select>
+    <label for="secMode">Mode</label>
+    <select id="secMode"><option>CBC</option><option>CFB</option><option>ECB</option><option>OFB</option></select>
+    <label for="secKey">Key</label>
+    <div class="input-wrap"><input type="password" id="secKey" autocomplete="off" spellcheck="false" placeholder="Encryption key" aria-describedby="secKeyHint"><button class="btn subtle small icon" id="secShowKey" title="Show key" aria-pressed="false"><svg class="i fill"><use href="#i-eye"/></svg></button></div>
+    <div class="hint" id="secKeyHint"></div>
+    <label for="secRandomIv">Random IV</label>
+    <label class="switch" style="grid-column: 2 / -1"><input type="checkbox" id="secRandomIv" role="switch" aria-describedby="secIvHint"></label>
+    <div class="hint" id="secIvHint">Must match <code>useRandomIVs</code> in your Mule <code>secure-properties:config</code>. ECB never uses an IV.</div>
+  </div>
+  <div class="secure-io">
+    <div><div class="io-label"><label for="secIn">Input</label></div><textarea id="secIn" spellcheck="false"></textarea></div>
+    <div><div class="io-label">Output <span class="meta" id="secMeta"></span></div><textarea id="secOut" readonly spellcheck="false" aria-label="Output"></textarea></div>
+  </div>
+  <div class="log" id="secNotes"></div>
+  <div class="sr-only live" aria-live="polite"></div>
+  <div class="dlgbar">
+    <button class="btn subtle" id="secSwap" title="Move the output to the input and switch Encrypt/Decrypt"><svg class="i fill"><use href="#i-swap"/></svg>Use output as input</button>
+    <span class="spacer"></span>
+    <button class="btn" id="secCopy"><svg class="i"><use href="#i-copy"/></svg>Copy output</button>
+    <button class="btn primary" id="secRun" data-shortcut="Enter">Encrypt</button>
+  </div>
 </dialog>
 
 <script>
@@ -328,7 +400,8 @@ const api = DESKTOP ? {
   },
   readText: (path) => invoke('read_text_file', { path }),
   size: (path) => invoke('file_size', { path }),
-  confirm: (msg) => dialog.ask(msg, { title: 'DataWeave Playground', kind: 'warning' }),
+  confirm: (msg) => dialog.ask(msg, { title: 'WeaveLab', kind: 'warning' }),
+  secure: (req) => invoke('secure_properties', { req }),
 } : {
   info: () => fetch('/api/info').then((r) => r.json()),
   setDw: (dw) => fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dw }) }).then((r) => r.json()),
@@ -886,6 +959,16 @@ function scheduleAuto() {
 function el(tag, props) { const e = document.createElement(tag); Object.assign(e, props || {}); return e; }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function fmtBytes(n) { if (n == null) return ''; if (n < 1024) return n + ' B'; if (n < MB) return (n / 1024).toFixed(1) + ' KB'; if (n < 1024 * MB) return (n / MB).toFixed(1) + ' MB'; return (n / MB / 1024).toFixed(2) + ' GB'; }
+/** Fluent copy feedback: the button itself shows a checkmark and "Copied" for 2 s, and screen readers hear it. */
+function confirmCopied(btn) {
+  if (!btn._label) btn._label = btn.innerHTML;
+  clearTimeout(btn._copiedTimer);
+  btn.style.minWidth = btn.offsetWidth + 'px'; // keep the width so nothing shifts
+  btn.innerHTML = '<svg class="i fill" aria-hidden="true"><use href="#i-check"/></svg>Copied';
+  const live = document.querySelector('dialog[open] .live') || $('live');
+  live.textContent = ''; setTimeout(() => { live.textContent = 'Copied to clipboard'; }, 50);
+  btn._copiedTimer = setTimeout(() => { btn.innerHTML = btn._label; btn.style.minWidth = ''; }, 2000);
+}
 async function copyText(t) {
   try { await navigator.clipboard.writeText(t); }
   catch { const ta = el('textarea', { value: t }); ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); if (!ok) throw new Error('clipboard unavailable'); }
@@ -934,7 +1017,7 @@ function wire() {
   $('copyOut').onclick = async () => {
     try {
       const txt = lastResult && lastResult.output && lastResult.output.truncated ? await api.fullOutput() : editors.output.getValue();
-      await copyText(txt); flash('Output copied');
+      await copyText(txt); confirmCopied($('copyOut'));
     } catch (e) { flash('Copy failed: ' + errMsg(e), true); }
   };
   $('downloadOut').onclick = async () => {
@@ -981,7 +1064,8 @@ function wire() {
     $('settingsDlg').close();
   };
 
-  document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); run(); } });
+  document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !document.querySelector('dialog[open]')) { e.preventDefault(); run(); } });
+  if (DESKTOP) wireSecure();
 
   // resizable columns
   document.querySelectorAll('.gutter').forEach((g) => {
@@ -992,6 +1076,73 @@ function wire() {
       document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
     });
   });
+}
+
+// ---------- Secure properties (desktop: pure-Rust port of MuleSoft's Secure Properties Tool) ----------
+function wireSecure() {
+  // key length in UTF-8 bytes, same rules as the Secure Properties Tool
+  const KEY_RULES = {
+    AES: { sizes: [16, 24, 32], text: '16, 24 or 32 characters' },
+    Blowfish: { min: 4, max: 56, text: '4 to 56 characters' },
+    DES: { sizes: [8], text: 'exactly 8 characters' },
+    DESede: { sizes: [24], text: 'exactly 24 characters' },
+    RC2: { min: 5, max: 128, text: '5 to 128 characters' },
+  };
+  const PLACEHOLDER = {
+    value: { encrypt: 'Paste a single value, e.g. my-db-password', decrypt: 'Paste an encrypted value, e.g. ![c8sJ623qIhOo7ZvxH1dadQ==]' },
+    yaml: { encrypt: 'Paste YAML, e.g.\ndb:\n  user: admin\n  password: "s3cret"', decrypt: 'Paste YAML with ![…] values' },
+    properties: { encrypt: 'Paste .properties, e.g.\ndb.user=admin\ndb.password=s3cret', decrypt: 'Paste .properties with ![…] values' },
+    text: { encrypt: 'Paste any text to encrypt as one value', decrypt: 'Paste text that was encrypted as a whole' },
+  };
+  const prefs = Object.assign({ operation: 'encrypt', format: 'value', algorithm: 'AES', mode: 'CBC', randomIv: false }, store.get('secure', {}));
+  const savePrefs = () => store.set('secure', prefs);
+  const dlg = $('secureDlg'), ops = dlg.querySelectorAll('input[name="secOp"]');
+  $('secFormat').value = prefs.format; $('secAlg').value = prefs.algorithm; $('secMode').value = prefs.mode; $('secRandomIv').checked = prefs.randomIv;
+
+  const keyBytes = () => new TextEncoder().encode($('secKey').value).length;
+  const keyOk = () => { const r = KEY_RULES[prefs.algorithm], n = keyBytes(); return r.sizes ? r.sizes.includes(n) : n >= r.min && n <= r.max; };
+  function refresh() {
+    ops.forEach((r) => (r.checked = r.value === prefs.operation));
+    const verb = prefs.operation === 'encrypt' ? 'Encrypt' : 'Decrypt';
+    $('secRun').lastChild.textContent = verb;
+    $('secIn').placeholder = PLACEHOLDER[prefs.format][prefs.operation];
+    const n = keyBytes(), hint = $('secKeyHint');
+    hint.textContent = `${$('secAlg').selectedOptions[0].textContent} needs a key of ${KEY_RULES[prefs.algorithm].text}` + (n ? ` · ${n} entered` : '');
+    hint.classList.toggle('warn', n > 0 && !keyOk());
+    $('secCopy').disabled = !$('secOut').value;
+  }
+  function notes(list, isErr) { const el = $('secNotes'); el.textContent = list.join('\n'); el.className = 'log' + (list.length ? (isErr ? ' err' : ' info') : ''); }
+
+  async function process() {
+    if (!$('secIn').value) return notes(['Paste something into Input first.'], true);
+    if (!keyOk()) return notes([$('secKeyHint').textContent], true);
+    try {
+      const res = await api.secure({ operation: prefs.operation, format: prefs.format, algorithm: prefs.algorithm, mode: prefs.mode, key: $('secKey').value, randomIv: prefs.randomIv, input: $('secIn').value });
+      $('secOut').value = res.output; $('secCopy').disabled = !res.output;
+      const what = prefs.operation === 'encrypt' ? 'encrypted' : 'decrypted';
+      $('secMeta').textContent = prefs.format === 'yaml' || prefs.format === 'properties' ? `${res.changed} value${res.changed === 1 ? '' : 's'} ${what}` : what;
+      notes(res.notes || [], false);
+    } catch (e) {
+      $('secOut').value = ''; $('secMeta').textContent = ''; $('secCopy').disabled = true;
+      notes([String(e && e.message || e)], true);
+    }
+  }
+
+  $('secureBtn').hidden = false; $('secureDivider').hidden = false;
+  $('secureBtn').onclick = () => { refresh(); dlg.showModal(); $('secIn').focus(); };
+  $('secX').onclick = () => dlg.close();
+  ops.forEach((r) => (r.onchange = () => { if (r.checked) { prefs.operation = r.value; savePrefs(); refresh(); } }));
+  $('secFormat').onchange = () => { prefs.format = $('secFormat').value; savePrefs(); refresh(); };
+  $('secAlg').onchange = () => { prefs.algorithm = $('secAlg').value; savePrefs(); refresh(); };
+  $('secMode').onchange = () => { prefs.mode = $('secMode').value; savePrefs(); };
+  $('secRandomIv').onchange = () => { prefs.randomIv = $('secRandomIv').checked; savePrefs(); };
+  $('secKey').oninput = refresh;
+  $('secShowKey').onclick = () => { const k = $('secKey'), show = k.type === 'password'; k.type = show ? 'text' : 'password'; $('secShowKey').querySelector('use').setAttribute('href', show ? '#i-eyeoff' : '#i-eye'); $('secShowKey').title = show ? 'Hide key' : 'Show key'; $('secShowKey').setAttribute('aria-pressed', String(show)); };
+  $('secRun').onclick = process;
+  dlg.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); process(); } });
+  $('secCopy').onclick = async () => { if (!$('secOut').value) return; try { await copyText($('secOut').value); confirmCopied($('secCopy')); } catch (e) { notes(['Copy failed: ' + e.message], true); } };
+  $('secSwap').onclick = () => { if (!$('secOut').value) return; $('secIn').value = $('secOut').value; $('secOut').value = ''; $('secMeta').textContent = ''; prefs.operation = prefs.operation === 'encrypt' ? 'decrypt' : 'encrypt'; savePrefs(); refresh(); notes([], false); };
+  refresh();
 }
 
 async function applyDw(dw) {
@@ -1008,7 +1159,7 @@ function showInfo(info) {
 
 // ---------- boot ----------
 function boot() {
-  if (DESKTOP) { $('brandSub').textContent = 'Native · local DataWeave CLI'; document.querySelector('.dlg-sub').textContent = 'Saved on this device.'; }
+  if (DESKTOP) { $('brandSub').textContent = 'Local tools for DataWeave'; document.querySelector('.dlg-sub').textContent = 'Saved on this device.'; }
   const mk = (id, ro, lang) => (monacoReady ? monacoEditor($(id), ro, lang) : textareaEditor($(id), ro));
   editors.script = mk('scriptEditor', false, 'dataweave');
   editors.input = mk('inputEditor', false, 'json');

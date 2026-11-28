@@ -1,4 +1,4 @@
-# Builds the DataWeave Playground desktop app (Tauri) for macOS and Windows.
+# Builds the WeaveLab desktop app (Tauri) for macOS and Windows.
 #
 #   • Every push / pull request: builds everything and keeps the installers as workflow artifacts
 #     (Actions → the run → "Artifacts" at the bottom).
@@ -108,8 +108,10 @@ jobs:
             ## Downloads
             | | File |
             |---|---|
-            | **macOS** (Apple Silicon, M1 and later) | `DataWeave Playground_*_aarch64.dmg` |
+            | **macOS** (Apple Silicon, M1 and later) | `WeaveLab_*_aarch64.dmg` |
             | **Windows** (x64) | `*-setup.exe` (installs without admin rights) or `*.msi` |
+
+            WeaveLab is not affiliated with or endorsed by MuleSoft or Salesforce. DataWeave and MuleSoft are trademarks of Salesforce, Inc.
 
             The app needs the [DataWeave CLI](https://github.com/mulesoft/data-weave-cli) (`dw`) installed.
             The apps are unsigned: on macOS use **System Settings → Privacy & Security → Open Anyway**,

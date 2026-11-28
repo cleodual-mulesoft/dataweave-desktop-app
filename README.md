@@ -1,4 +1,11 @@
-# DataWeave Playground — native desktop app (Rust + Tauri 2)
+# WeaveLab
+
+Local desktop tools for DataWeave, built with Rust + Tauri 2:
+
+- **Playground:** run DataWeave scripts through your installed DataWeave CLI (`dw`), with no payload size limits.
+- **Secure properties:** encrypt and decrypt Mule secure configuration properties, compatible with MuleSoft's Secure Properties Tool. Pure Rust, no Java needed.
+
+> WeaveLab is not affiliated with or endorsed by MuleSoft or Salesforce. DataWeave and MuleSoft are trademarks of Salesforce, Inc.
 
 The Fluent 2 UI (`web/index.html`), packaged as a native app. A Rust backend (`src-tauri/src/lib.rs`)
 takes the place of `server.js`: it spawns your local `dw` CLI directly, with no HTTP server and no open port.
@@ -19,7 +26,7 @@ You need Rust (stable) and Node 18+. On Windows you also need the WebView2 runti
 - A **Browse…** button next to *Local path* inputs.
 - **Finding `dw`**: apps launched from Finder get a minimal PATH, so the backend also looks in `/opt/homebrew/bin`, `/usr/local/bin`, `~/.dw/bin`, `~/bin` and `~/.local/bin`. You can still set a full path in ⚙ Settings, or start the app with `DW_CLI`.
 - macOS overlay title bar: the app bar is the title bar and can be dragged.
-- Temp files are kept in `$TMPDIR/dw-playground/<id>` and deleted when the app quits.
+- Temp files are kept in `$TMPDIR/weavelab/<id>` and deleted when the app quits.
 
 `web/index.html` is a copy of the playground's `index.html`, so this folder builds on its own. The page detects Tauri (`window.__TAURI__`); in a browser it talks to the Node server's HTTP API instead. If you change the UI in the parent project, copy it over again: `cp ../index.html web/index.html`.
 Change the icon with `npm run icon` (source: `scripts/make-icon.mjs`).
@@ -37,6 +44,6 @@ git push origin v1.0.0
 
 | macOS | Windows |
 |---|---|
-| `DataWeave Playground_<version>_aarch64.dmg` | setup `.exe` (no admin rights needed) and `.msi` |
+| `WeaveLab_<version>_aarch64.dmg` | setup `.exe` (no admin rights needed) and `.msi` |
 
 The app isn't code-signed, so macOS and Windows show a warning the first time it's opened. It needs the DataWeave CLI (`dw`) installed.
