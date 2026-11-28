@@ -1,6 +1,6 @@
 [package]
 name = "dw-playground"
-version = "1.0.0"
+version = "1.0.3"
 description = "DataWeave Playground — native desktop app running your local DataWeave CLI"
 edition = "2021"
 
