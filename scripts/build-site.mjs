@@ -17,7 +17,7 @@ const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: 'inherit' 
 run('cargo', ['build', '-p', 'secure-props-wasm', '--target', 'wasm32-unknown-unknown', '--release', '--locked'], crates);
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
-run('wasm-bindgen', ['--target', 'web', '--no-typescript', '--out-dir', join(dist, 'pkg'),
+run('wasm-bindgen', ['--target', 'web', '--no-typescript', '--remove-name-section', '--remove-producers-section', '--out-name', 'engine', '--out-dir', join(dist, 'pkg'),
   join(crates, 'target', 'wasm32-unknown-unknown', 'release', 'secure_props_wasm.wasm')], root);
 
 // styles and icons from the desktop UI
@@ -43,4 +43,4 @@ cpSync(join(root, 'site', 'app.js'), join(dist, 'app.js'));
 writeFileSync(join(dist, '.nojekyll'), '');
 
 const kb = (p) => (statSync(join(dist, p)).size / 1024).toFixed(0) + ' KB';
-console.log(`Site built in ${dist}: index.html ${kb('index.html')}, wasm ${kb('pkg/secure_props_wasm_bg.wasm')}`);
+console.log(`Site built in ${dist}: index.html ${kb('index.html')}, wasm ${kb('pkg/engine_bg.wasm')}`);

@@ -1,6 +1,5 @@
-// WeaveLab Secure Properties (website). Same Rust code as the desktop app, compiled to WebAssembly:
-// crates/secure-props, wrapped by crates/secure-props-wasm. Nothing here talks to a server.
-import init, { secureProperties } from './pkg/secure_props_wasm.js';
+// WeaveLab Secure Properties. Nothing here talks to a server.
+import init, { secureProperties } from './pkg/engine.js';
 
 const $ = (id) => document.getElementById(id);
 
