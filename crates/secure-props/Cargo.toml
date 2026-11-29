@@ -1,0 +1,24 @@
+[package]
+name = "secure-props"
+version = "1.1.0"
+description = "Mule secure configuration properties (Secure Properties Tool compatible) in pure Rust"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+aes = "0.8"
+blowfish = "0.9"
+des = "0.8"
+rc2 = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+ecb = { version = "0.1", features = ["alloc"] }
+cfb-mode = "0.8"
+cipher = { version = "0.4", features = ["alloc", "block-padding"] }
+base64 = "0.22"
+# Random IVs. Uses the OS random source on desktop; the wasm crate turns on the "js" feature
+# (browser crypto.getRandomValues) for the website only.
+getrandom = "0.2"
+
+[dev-dependencies]
+serde_json = "1"

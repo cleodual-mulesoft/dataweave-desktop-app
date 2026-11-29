@@ -47,3 +47,19 @@ git push origin v1.0.0
 | `WeaveLab_<version>_aarch64.dmg` | setup `.exe` (no admin rights needed) and `.msi` |
 
 The app isn't code-signed, so macOS and Windows show a warning the first time it's opened. It needs the DataWeave CLI (`dw`) installed.
+
+## Secure Properties website
+
+The Secure Properties tool also runs as a static website. It uses the same Rust code as the desktop app, compiled to WebAssembly, and everything happens in the browser: keys and values are never sent anywhere.
+
+- `crates/secure-props`: the shared Rust code plus the jar-compatibility tests (`cd crates && cargo test -p secure-props`)
+- `crates/secure-props-wasm`: the thin browser wrapper (only built for the website)
+- `site/`: the page; `scripts/build-site.mjs` builds it into `site/dist`
+
+Build it locally (one-time setup: `rustup target add wasm32-unknown-unknown` and `cargo install wasm-bindgen-cli --version 0.2.130`):
+
+```bash
+node scripts/build-site.mjs && python3 -m http.server -d site/dist 8765
+```
+
+`.github/workflows/pages.yml` tests, builds and publishes it to GitHub Pages on every push to `main` that changes it (repo Settings → Pages → Source: **GitHub Actions**).

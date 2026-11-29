@@ -5,8 +5,8 @@
 use super::*;
 use serde_json::Value;
 
-const VECTORS: &str = include_str!("../../tests/fixtures/secure/vectors.json");
-const FILES: &str = include_str!("../../tests/fixtures/secure/files.json");
+const VECTORS: &str = include_str!("../tests/fixtures/secure/vectors.json");
+const FILES: &str = include_str!("../tests/fixtures/secure/files.json");
 
 fn alg(s: &str) -> Algorithm {
     serde_json::from_value(Value::String(s.into())).unwrap()

@@ -4,7 +4,6 @@
 //! inputs are written to temp files (or read straight from a local path), and the output
 //! is written by `dw -o` to a file so there is no payload size limit beyond disk and RAM.
 
-mod secure;
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -487,42 +486,11 @@ async fn write_text_file(path: String, content: String) -> CmdResult<()> {
 
 // ---------- secure properties ----------
 
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct SecureRequest {
-    #[serde(flatten)]
-    options: secure::Options,
-    /// "encrypt" | "decrypt"
-    operation: String,
-    /// "value" | "yaml" | "properties" | "text"
-    format: String,
-    input: String,
-}
-
-/// Encrypts or decrypts pasted text the way MuleSoft's Secure Properties Tool does.
+/// Encrypts or decrypts pasted text the way MuleSoft's Secure Properties Tool does
+/// (shared with the website: crates/secure-props).
 #[tauri::command]
-fn secure_properties(req: SecureRequest) -> CmdResult<secure::Outcome> {
-    let encrypt = match req.operation.as_str() {
-        "encrypt" => true,
-        "decrypt" => false,
-        other => return Err(format!("Unknown operation \"{other}\"")),
-    };
-    let o = &req.options;
-    let single = |text: String| secure::Outcome { output: text, changed: 1, ..Default::default() };
-    match req.format.as_str() {
-        "value" => {
-            let input = req.input.trim_end_matches(['\r', '\n']);
-            if encrypt {
-                secure::encrypt_value(o, input).map(|v| single(format!("![{v}]")))
-            } else {
-                secure::decrypt_value(o, input).map(single)
-            }
-        }
-        "text" => if encrypt { secure::encrypt_value(o, &req.input) } else { secure::decrypt_value(o, &req.input) }.map(single),
-        "yaml" => secure::yaml(o, &req.input, encrypt),
-        "properties" => secure::properties(o, &req.input, encrypt),
-        other => Err(format!("Unknown format \"{other}\"")),
-    }
+fn secure_properties(req: secure_props::Request) -> CmdResult<secure_props::Outcome> {
+    secure_props::run(&req)
 }
 
 // ---------- app ----------

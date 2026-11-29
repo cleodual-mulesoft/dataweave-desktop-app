@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Everything runs in this page: no requests leave it except loading its own files. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Encrypt and decrypt Mule secure configuration properties in your browser. Compatible with MuleSoft's Secure Properties Tool. Nothing leaves your device.">
+<title>Secure Properties · WeaveLab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F6CBD'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,Arial' font-size='13' font-weight='600' fill='white' text-anchor='middle'%3EWL%3C/text%3E%3C/svg%3E">
+<style>
+/*CSS*/
+  /* ---------- Page (the desktop dialog laid out as a page) ---------- */
+  html, body { height: auto; min-height: 100%; }
+  header { position: sticky; top: 0; z-index: 2; }
+  main.page { display: block; height: auto; max-width: 1040px; margin: 0 auto; padding: 24px 16px 40px; }
+  .panel { background: var(--bg1); border-radius: var(--r-l); box-shadow: var(--shadow4); }
+  .panel .dlg-title { padding-top: 20px; }
+  .privacy { display: flex; gap: 8px; align-items: flex-start; margin: 16px 24px 0; padding: 10px 12px; border-radius: var(--r-m); background: var(--success-bg); border: 1px solid var(--success-stroke); color: var(--fg1); font-size: 12px; line-height: 16px; }
+  .privacy svg { color: var(--success-fg); margin-top: 0; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 16px 32px; color: var(--fg3); font-size: 12px; line-height: 16px; }
+  footer a { color: var(--brand-fg); }
+  .loading { padding: 24px; color: var(--fg3); }
+  @media (max-width: 760px) {
+    .secure-dlg .settings { grid-template-columns: 1fr; gap: 6px; }
+    .secure-dlg .settings > *, .input-wrap, .secure-dlg .settings .hint, label.switch { grid-column: 1 / -1 !important; }
+    .secure-dlg .settings .hint { margin-top: 0; margin-bottom: 6px; }
+    .secure-io { grid-template-columns: 1fr; }
+    .brand small { display: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!--SYMS--></svg>
+
+<header>
+  <div class="brand"><div class="brand-mark" aria-hidden="true">WL</div><div><h1>WeaveLab</h1><small>Secure Properties</small></div></div>
+  <span class="spacer"></span>
+  <button class="btn subtle icon" id="themeBtn" title="Theme: system"><svg class="i"><use href="#i-theme"/></svg></button>
+</header>
+
+<main class="page">
+  <section class="panel secure-dlg" aria-labelledby="secTitle">
+    <h2 class="dlg-title" style="margin:0"><svg class="i fill dlg-icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="secTitle">Secure properties</span></h2>
+    <div class="dlg-sub">Encrypt and decrypt Mule secure configuration properties. Compatible with MuleSoft's Secure Properties Tool. No Java needed.</div>
+    <div class="privacy"><svg class="i fill" aria-hidden="true"><use href="#i-lock"/></svg><span>Runs entirely in your browser (WebAssembly). Your key and values are never sent anywhere, and the key is not saved. After the page loads it works offline.</span></div>
+    <div class="settings">
+      <label id="secOpLabel">Operation</label>
+      <div class="radio-group" role="radiogroup" aria-labelledby="secOpLabel">
+        <label class="radio"><input type="radio" name="secOp" value="encrypt" checked> Encrypt</label>
+        <label class="radio"><input type="radio" name="secOp" value="decrypt"> Decrypt</label>
+      </div>
+      <label for="secFormat">Input</label>
+      <select id="secFormat"><option value="value">Single value</option><option value="yaml">YAML text</option><option value="properties">.properties text</option><option value="text">Whole text (file-level)</option></select>
+      <label for="secAlg">Algorithm</label>
+      <select id="secAlg"><option value="AES">AES</option><option value="Blowfish">Blowfish</option><option value="DES">DES</option><option value="DESede">Triple DES (DESede)</option><option value="RC2">RC2</option></select>
+      <label for="secMode">Mode</label>
+      <select id="secMode"><option>CBC</option><option>CFB</option><option>ECB</option><option>OFB</option></select>
+      <label for="secKey">Key</label>
+      <div class="input-wrap"><input type="password" id="secKey" autocomplete="off" spellcheck="false" placeholder="Encryption key" aria-describedby="secKeyHint"><button class="btn subtle small icon" id="secShowKey" title="Show key" aria-pressed="false"><svg class="i fill"><use href="#i-eye"/></svg></button></div>
+      <div class="hint" id="secKeyHint"></div>
+      <label for="secRandomIv">Random IV</label>
+      <label class="switch" style="grid-column: 2 / -1"><input type="checkbox" id="secRandomIv" role="switch" aria-describedby="secIvHint"></label>
+      <div class="hint" id="secIvHint">Must match <code>useRandomIVs</code> in your Mule <code>secure-properties:config</code>. ECB never uses an IV.</div>
+    </div>
+    <div class="secure-io">
+      <div><div class="io-label"><label for="secIn">Input</label></div><textarea id="secIn" spellcheck="false"></textarea></div>
+      <div><div class="io-label">Output <span class="meta" id="secMeta"></span></div><textarea id="secOut" readonly spellcheck="false" aria-label="Output"></textarea></div>
+    </div>
+    <div class="log" id="secNotes"></div>
+    <div class="sr-only live" aria-live="polite"></div>
+    <div class="dlgbar">
+      <button class="btn subtle" id="secSwap" title="Move the output to the input and switch Encrypt/Decrypt"><svg class="i fill"><use href="#i-swap"/></svg>Use output as input</button>
+      <span class="spacer"></span>
+      <button class="btn" id="secCopy"><svg class="i"><use href="#i-copy"/></svg>Copy output</button>
+      <button class="btn primary" id="secRun" disabled>Loading…</button>
+    </div>
+  </section>
+</main>
+<footer>
+  Also in the <a href="https://github.com/cleodual-mulesoft/dataweave-desktop-app/releases/latest" rel="noopener noreferrer">WeaveLab desktop app</a> for macOS and Windows.
+  WeaveLab is not affiliated with or endorsed by MuleSoft or Salesforce. MuleSoft is a trademark of Salesforce, Inc.
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

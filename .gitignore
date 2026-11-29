@@ -29,3 +29,6 @@ ui/
 # Rust build output and generated schemas
 src-tauri/target/
 src-tauri/gen/
+crates/target/
+# Secure Properties website, built by scripts/build-site.mjs
+site/dist/

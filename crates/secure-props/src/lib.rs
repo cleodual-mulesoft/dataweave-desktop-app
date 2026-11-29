@@ -466,5 +466,45 @@ fn find_properties_separator(body: &str) -> Option<(usize, usize)> {
     None
 }
 
+// ---------------------------------------------------------------- one request (desktop and web)
+
+/// One Encrypt / Decrypt request from the UI.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Request {
+    #[serde(flatten)]
+    pub options: Options,
+    /// "encrypt" | "decrypt"
+    pub operation: String,
+    /// "value" | "yaml" | "properties" | "text"
+    pub format: String,
+    pub input: String,
+}
+
+/// Encrypts or decrypts pasted text the way MuleSoft's Secure Properties Tool does.
+pub fn run(req: &Request) -> Result<Outcome, String> {
+    let encrypt = match req.operation.as_str() {
+        "encrypt" => true,
+        "decrypt" => false,
+        other => return Err(format!("Unknown operation \"{other}\"")),
+    };
+    let o = &req.options;
+    let single = |text: String| Outcome { output: text, changed: 1, ..Default::default() };
+    match req.format.as_str() {
+        "value" => {
+            let input = req.input.trim_end_matches(['\r', '\n']);
+            if encrypt {
+                encrypt_value(o, input).map(|v| single(format!("![{v}]")))
+            } else {
+                decrypt_value(o, input).map(single)
+            }
+        }
+        "text" => if encrypt { encrypt_value(o, &req.input) } else { decrypt_value(o, &req.input) }.map(single),
+        "yaml" => yaml(o, &req.input, encrypt),
+        "properties" => properties(o, &req.input, encrypt),
+        other => Err(format!("Unknown format \"{other}\"")),
+    }
+}
+
 #[cfg(test)]
 mod tests;

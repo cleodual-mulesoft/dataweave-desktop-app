@@ -1,0 +1,13 @@
+# Shared Rust code used by both the desktop app (src-tauri) and the website (WebAssembly).
+# src-tauri is a separate package that depends on secure-props by path, so the desktop
+# build never compiles the WebAssembly wrapper.
+[workspace]
+resolver = "2"
+members = ["secure-props", "secure-props-wasm"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = "debuginfo" # keep the target_features section wasm-bindgen reads
