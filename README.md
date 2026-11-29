@@ -50,16 +50,6 @@ The app isn't code-signed, so macOS and Windows show a warning the first time it
 
 ## Secure Properties website
 
-The Secure Properties tool also runs as a static website. It uses the same Rust code as the desktop app, compiled to WebAssembly, and everything happens in the browser: keys and values are never sent anywhere.
+Secure Properties is also available in the browser: **https://cleodual-mulesoft.github.io/dataweave-desktop-app/**
 
-- `crates/secure-props`: the shared Rust code plus the jar-compatibility tests (`cd crates && cargo test -p secure-props`)
-- `crates/secure-props-wasm`: the thin browser wrapper (only built for the website)
-- `site/`: the page; `scripts/build-site.mjs` builds it into `site/dist`
-
-Build it locally (one-time setup: `rustup target add wasm32-unknown-unknown` and `cargo install wasm-bindgen-cli --version 0.2.130`):
-
-```bash
-node scripts/build-site.mjs && python3 -m http.server -d site/dist 8765
-```
-
-`.github/workflows/pages.yml` tests, builds and publishes it to GitHub Pages on every push to `main` that changes it (repo Settings → Pages → Source: **GitHub Actions**).
+Everything happens on your device: keys and values are never sent anywhere, and the key is not saved. It is updated automatically on every push to `main`.
