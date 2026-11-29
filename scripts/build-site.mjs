@@ -7,14 +7,20 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const crates = join(root, 'crates');
 const dist = join(root, 'site', 'dist');
-const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: 'inherit' });
+const run = (cmd, args, cwd, env) => execFileSync(cmd, args, { cwd, stdio: 'inherit', env: { ...process.env, ...env } });
 
-run('cargo', ['build', '-p', 'secure-props-wasm', '--target', 'wasm32-unknown-unknown', '--release', '--locked'], crates);
+// keep local folder paths (home directory, user name, checkout location) out of the shipped module
+// (rustc uses the last matching prefix, so the home directory catch-all comes first)
+const cargoHome = process.env.CARGO_HOME || join(homedir(), '.cargo');
+const remap = [[homedir(), '~'], [join(cargoHome, 'registry', 'src'), 'deps'], [join(cargoHome, 'git', 'checkouts'), 'deps'], [root, 'src']];
+const rustflags = remap.map(([from, to]) => `--remap-path-prefix=${from}=${to}`).join('\x1f');
+run('cargo', ['build', '-p', 'secure-props-wasm', '--target', 'wasm32-unknown-unknown', '--release', '--locked'], crates, { CARGO_ENCODED_RUSTFLAGS: rustflags });
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 run('wasm-bindgen', ['--target', 'web', '--no-typescript', '--remove-name-section', '--remove-producers-section', '--out-name', 'engine', '--out-dir', join(dist, 'pkg'),
