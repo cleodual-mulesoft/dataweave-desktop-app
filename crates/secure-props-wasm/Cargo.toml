@@ -1,6 +1,6 @@
 [package]
 name = "secure-props-wasm"
-version = "1.1.0"
+version = "1.1.1"
 description = "WebAssembly build of secure-props for the WeaveLab Secure Properties website"
 edition = "2021"
 publish = false

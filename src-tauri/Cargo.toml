@@ -1,6 +1,6 @@
 [package]
 name = "weavelab"
-version = "1.1.0"
+version = "1.1.1"
 description = "WeaveLab — local desktop tools for DataWeave and Mule secure properties"
 edition = "2021"
 

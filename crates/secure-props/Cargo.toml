@@ -1,6 +1,6 @@
 [package]
 name = "secure-props"
-version = "1.1.0"
+version = "1.1.1"
 description = "Mule secure configuration properties (Secure Properties Tool compatible) in pure Rust"
 edition = "2021"
 publish = false
